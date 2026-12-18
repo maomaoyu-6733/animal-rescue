@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>误区排雷｜流浪动物救助科普</title>
+  <meta name="description" content="流传很广的说法，逐句判断对错：没有项圈就是流浪猫吗、没出血的抓伤不用管吗、狗也能照搬 TNR 吗。答错会告诉你为什么错。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+  <link rel="stylesheet" href="css/layout.css?v=20261224">
+  <link rel="stylesheet" href="css/components.css?v=20261225">
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl dl--myths">
+    <img src="assets/img/doodles/cat-line.png" style="bottom:0;left:3%;width:230px;opacity:.45" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:76.7%;left:21.9%;width:20px;opacity:0.22;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:75.3%;left:24.1%;width:20px;opacity:0.22;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:76.1%;left:28.9%;width:21px;opacity:0.23;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:74.7%;left:31.1%;width:21px;opacity:0.23;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:68.5%;left:35.9%;width:22px;opacity:0.24;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:67.1%;left:38.1%;width:22px;opacity:0.24;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:31.4%;left:63.9%;width:25px;opacity:0.29;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:30.0%;left:66.2%;width:25px;opacity:0.29;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:30.7%;left:70.8%;width:25px;opacity:0.30;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:29.3%;left:73.2%;width:25px;opacity:0.30;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:23.2%;left:77.8%;width:26px;opacity:0.31;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:21.8%;left:80.2%;width:26px;opacity:0.31;transform:rotate(23deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:8.7%;left:84.8%;width:27px;opacity:0.32;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-light.png" style="top:7.3%;left:87.2%;width:27px;opacity:0.32;transform:rotate(14deg)" alt="" aria-hidden="true">
+  </div>
+
+  <!-- 无障碍：键盘用户可直接跳过导航 -->
+  <a class="cl-skip" href="#main">跳到主要内容</a>
+
+  <!-- 页头：站点标识 + 主导航，7 个页面内容必须完全一致 -->
+  <header class="cl-header">
+    <div class="cl-header__inner">
+
+      <a class="cl-header__brand" href="home.html">
+        <span class="cl-header__mark" aria-hidden="true"></span>
+        <span class="cl-header__name">流浪动物救助科普</span>
+      </a>
+
+      <!-- 移动端菜单开关，由 js/nav.js 控制展开收起 -->
+      <button class="cl-nav-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav">
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-visually-hidden">展开导航</span>
+      </button>
+
+      <nav class="cl-nav" id="site-nav" aria-label="主导航">
+        <ul class="cl-nav__list">
+          <li><a class="cl-nav__link" href="index.html">互动影游</a></li>
+          <li><a class="cl-nav__link" href="meet.html">遇见它</a></li>
+          <li><a class="cl-nav__link" href="injury.html">它受伤了吗</a></li>
+          <li><a class="cl-nav__link" href="source.html">源头管理</a></li>
+          <li><a class="cl-nav__link" href="myths.html">误区排雷</a></li>
+          <li><a class="cl-nav__link" href="action.html">行动与资源</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 主体：三段式单页流程，三块互斥显隐
+       ① 开屏（.cl-quiz-intro）→ ② 答题（#quiz）→ ③ 结算得分卡（#result），
+          答完最后一题进得分卡，「重新做一遍」回 ②，「下一步」去 story.html。
+       题库在 js/data/myths.js，引擎在 js/modules/myths.js；
+       HTML 里不写任何题目文字，甲改题库不用碰这两个文件。 -->
+  <main class="cl-main" id="main">
+
+    <!-- ===== ① 开屏：只做一件事，让人知道要干什么、点哪里开始 ===== -->
+    <section class="cl-section cl-quiz-intro" id="intro" aria-labelledby="page-title">
+      <h1 class="cl-page__title" id="page-title">误区排雷</h1>
+      <p class="cl-quiz-intro__foot">
+        <button class="cl-btn cl-btn--primary" id="quiz-start" type="button">开始判断</button>
+      </p>
+      <p class="cl-quiz-intro__best" id="quiz-best" hidden></p>
+    </section>
+
+    <!-- ===== ② 答题：一次只出一句，选完立刻给判定，不让人等 ===== -->
+    <section class="cl-section cl-quiz" id="quiz" aria-labelledby="quiz-claim" hidden>
+
+      <p class="cl-quiz__progress">
+        第 <span id="quiz-index">1</span> 题 / 共 <span id="quiz-total">9</span> 题
+      </p>
+
+      <!-- 说法本身。换题时 JS 把焦点移到这里，读屏会自动念出新的一句；
+           tabindex=-1 只让它可被脚本聚焦，不进 Tab 顺序 -->
+      <p class="cl-quiz__claim" id="quiz-claim" tabindex="-1"></p>
+
+      <div class="cl-quiz__actions" id="quiz-actions">
+        <button class="cl-btn cl-quiz__judge" type="button" data-answer="true">
+          <span class="cl-quiz__judge-mark" aria-hidden="true">对</span>
+        </button>
+        <button class="cl-btn cl-quiz__judge" type="button" data-answer="false">
+          <span class="cl-quiz__judge-mark" aria-hidden="true">错</span>
+        </button>
+      </div>
+
+      <!-- 即时反馈：「答对了 / 答错了」+ 解释 + 出处 + 下一步。
+           对错由判定文字颜色（绿 / 红）和左侧色条同时表达；
+           不用 aria-live，作答后 JS 把焦点移到判定行，读屏念这一句 -->
+      <!-- 答题区简笔画：作答前在题目下方，作答后由 js/modules/doodle.js 接到答案框下方 -->
+      <img id="dlQuizArt" src="assets/img/doodles/dogcat-blue.png" alt="" aria-hidden="true">
+      <div class="cl-feedback" id="quiz-feedback" hidden>
+        <p class="cl-feedback__verdict" id="feedback-verdict" tabindex="-1"></p>
+        <p class="cl-feedback__why" id="feedback-why"></p>
+        <p class="cl-source" id="feedback-source"></p>
+        <p class="cl-feedback__foot">
+          <a class="cl-feedback__link" id="feedback-link" href="source.html">展开看看</a>
+          <button class="cl-btn cl-btn--primary" id="quiz-next" type="button">下一题 →</button>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===== ③ 结算：得分卡。分数由 JS 填；「重新做一遍」重开一轮，
+         「下一步」去行动与资源页（action.html） ===== -->
+    <section class="cl-section cl-quiz-result" id="result" aria-labelledby="result-title" hidden>
+      <div class="cl-result-card">
+        <p class="cl-result-card__label" id="result-title">得分卡</p>
+        <p class="cl-result-card__score">
+          <span class="cl-result-card__num" id="result-score">0</span><span
+              class="cl-result-card__total">/ <span id="result-total">9</span></span>
+        </p>
+        <p class="cl-result-card__foot">
+          <button class="cl-btn" id="quiz-retry" type="button">重新做一遍</button>
+          <a class="cl-btn cl-btn--primary" href="action.html">下一步</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：免责与信息时效，右下角小字，7 个页面内容必须完全一致 -->
+  <footer class="cl-footer">
+    <div class="cl-footer__inner">
+      <p class="cl-footer__line">本站内容用于科普与行动指引，不构成医疗诊断或法律意见。</p>
+      <p class="cl-footer__line">信息截至 2026 年 12月，机构联系方式请电话核实。</p>
+    </div>
+  </footer>
+
+  <script src="js/data/myths.js?v=20261215k"></script>
+  <script src="js/modules/myths.js?v=20261215k"></script>
+  <script src="js/nav.js?v=20261215k"></script>
+  <script src="js/modules/doodle.js?v=20261224"></script>
+</body>
+</html>

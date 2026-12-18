@@ -1,0 +1,139 @@
+/* =========================================================
+   base.css —— 全局变量与重置（甲维护）
+   风格依据：design.md「手绘涂鸦风」
+   变量名由乙的 layout.css / components.css 确定，本文件只填值。
+   本文件只放全局重置、变量、基础排版；
+   组件与布局样式按分工在乙的文件里，这里不写。
+   ========================================================= */
+
+/* ---------- 字体（方案一；2026-12-17 改为 base64 内联，彻底绕开本地字体文件被拦截的问题）----------
+   思源黑体 Noto Sans SC（正文） / 霞鹜文楷 LXGW WenKai（标题），SIL OFL 1.1 开源可商用。
+   字体数据已用 base64 内嵌在 css/fonts.css，随 CSS 一起加载；
+   这样即使浏览器/安全软件拦截 file:// 下单独请求的 .woff2 文件，字体也能正常显示。
+   字体族名保持不变，下面所有变量/样式无需改动。 */
+@import url('fonts.css?v=20261223');
+
+/* ---------- 重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* 隐藏兜底：防止 display:grid/flex 盖掉 hidden（乙确认需要） */
+[hidden] {
+  display: none !important;
+}
+
+/* 锚点跳转 / 脚本聚焦的落脚点（tabindex="-1"）不画浏览器默认黑框 */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- 设计令牌 ---------- */
+:root {
+  /* 布局 */
+  --w-page: 1080px;
+
+  /* 间距阶梯 */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 64px;
+
+  /* 颜色 */
+  --c-bg: #fffef5;          /* 页面底色：奶白纸底 */
+  --c-rule: rgba(96,116,150,.14); /* 日记本横线 */
+  --c-line: #2c2c2c;        /* 分隔线与边框 */
+  --c-line-soft: #c9c3b3;   /* 旧版涂鸦风灰虚线框 */
+  --c-ink: #2c2c2c;         /* 主文字与图标 */
+  --c-muted: #a98d16;       /* 次要文字：橄榄色 */
+  --c-primary: #ff6b6b;     /* 主色：马克红 */
+  --c-on-primary: #fffef5;  /* 主色上的文字 */
+  --c-ok: #4ecdc4;          /* 旧版涂鸦风标记青：勾选、答对、色条 */
+  --c-bad: #c92a2a;         /* 答错 / 减量提示的深红（小字可读） */
+
+  /* 字号 */
+  --fs-hero-title: clamp(2rem, 7vw, 44px);  /* 首页主标题，小屏自动缩 */
+  --fs-page-title: 2rem;    /* 内页标题 */
+  --fs-h2: 1.375rem;        /* 段标题 */
+  --fs-xs: 12px;            /* 页脚注记小字 */
+
+  /* 字体方案一：标题霞鹜文楷、正文思源黑体（均 SIL OFL 开源可商用） */
+  --ff-title: 'LXGW WenKai', 'Kaiti SC', serif;
+  --ff-body: 'Noto Sans SC', -apple-system, sans-serif;
+
+  /* 强调色（乙新增） */
+  --c-accent: #ffd93d;      /* 像素黄：当前板块填充 */
+  --c-accent-ink: #2c2c2c;  /* 黄底上的文字：墨黑 */
+  --c-pixel-shadow: #ff6b6b;/* 硬投影：与主色同色 */
+
+  /* 低饱和浅色系：术语色块、浅色序号、胶带与柔和投影 */
+  --c-chip-red: #d98f83;    /* 术语色块 · 豆沙红 */
+  --c-chip-blue: #8fb4d9;   /* 术语色块 · 雾蓝 */
+  --c-chip-green: #93c2a1;  /* 术语色块 · 灰绿 */
+  --c-chip-orange: #e8bb79; /* 术语色块 · 浅橙 */
+  --c-chip-purple: #b3a7d6; /* 术语色块 · 灰紫 */
+  --c-chip-teal: #8fccc7;   /* 术语色块 · 灰青 */
+  --c-soft-yellow: #f0d68c; /* 浅奶黄：七步序号底 */
+  --c-soft-red: #d98f83;    /* 豆沙红：七步序号的柔和影 */
+  --c-soft-gold: #f3e3aa;   /* 狗路径序号① */
+  --c-soft-teal: #b3dbd6;   /* 狗路径序号② */
+  --c-soft-pink: #f2b7b1;   /* 狗路径序号③ */
+  --c-tape: rgba(240, 204, 100, 0.78); /* 纸胶带 */
+  --c-pin: #7fc4bf;         /* 图钉青 */
+  --c-mark-yellow: rgba(255, 217, 61, 0.75); /* 荧光笔底纹 */
+  --c-mark-red: rgba(255, 107, 107, 0.42);   /* 荧光笔红（TNR 全称 Trap） */
+  --c-mark-red-wash: rgba(255, 107, 107, 0.06); /* 红色淡底（红线条目 hover） */
+  --c-mark-teal: rgba(78, 205, 196, 0.5);    /* 荧光笔青（TNR 全称 Return） */
+  --c-accent-soft: rgba(255, 217, 61, 0.2);  /* 术语悬停底 */
+  --c-shadow-soft: rgba(44, 44, 44, 0.22);   /* 柔和硬投影 */
+  --c-white: #ffffff;       /* 图示占位纯白 */
+}
+
+/* ---------- 基础排版 ---------- */
+body {
+  /* 日记本横线纸：31px 一行，固定在视口；卡片用 --c-bg 盖住形成层次 */
+  background: var(--c-bg) repeating-linear-gradient(transparent 0 30px, var(--c-rule) 30px 31px) fixed;
+  color: var(--c-ink);
+  font-family: var(--ff-body);
+  line-height: 1.65;
+}
+
+/* 标题类统一用霞鹜文楷；按钮/输入框继承正文字体，避免浏览器默认字体破坏统一 */
+h1,
+h2,
+h3,
+h4,
+.cl-page__title,
+.cl-section__title,
+.act-sec__title,
+.cl-hero__title {
+  font-family: var(--ff-title);
+  font-weight: 800;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.4;
+}

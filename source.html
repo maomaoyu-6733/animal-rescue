@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>源头管理｜流浪动物救助科普</title>
+  <meta name="description" content="你知道 TNR 吗？抓捕、绝育、放归的七步可勾选清单，狗的差异路径，以及三条不能碰的红线。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+  <link rel="stylesheet" href="css/layout.css?v=20261224">
+  <link rel="stylesheet" href="css/components.css?v=20261225">
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl">
+    <img src="assets/img/doodles/walking-cats.png" class="walkcat" alt="" aria-hidden="true">
+  </div>
+
+  <!-- 无障碍：键盘用户可直接跳过导航 -->
+  <a class="cl-skip" href="#main">跳到主要内容</a>
+
+  <!-- 页头：站点标识 + 主导航，7 个页面内容必须完全一致 -->
+  <header class="cl-header">
+    <div class="cl-header__inner">
+
+      <a class="cl-header__brand" href="home.html">
+        <span class="cl-header__mark" aria-hidden="true"></span>
+        <span class="cl-header__name">流浪动物救助科普</span>
+      </a>
+
+      <!-- 移动端菜单开关，由 js/nav.js?v=20261215k 控制展开收起 -->
+      <button class="cl-nav-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav">
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-visually-hidden">展开导航</span>
+      </button>
+
+      <nav class="cl-nav" id="site-nav" aria-label="主导航">
+        <ul class="cl-nav__list">
+          <li><a class="cl-nav__link" href="index.html">互动影游</a></li>
+          <li><a class="cl-nav__link" href="meet.html">遇见它</a></li>
+          <li><a class="cl-nav__link" href="injury.html">它受伤了吗</a></li>
+          <li><a class="cl-nav__link" href="source.html">源头管理</a></li>
+          <li><a class="cl-nav__link" href="myths.html">误区排雷</a></li>
+          <li><a class="cl-nav__link" href="action.html">行动与资源</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 主体：本页结构（2026-12-03 定稿）
+       开局提问区（问题居中，点「继续了解 / 不了解」才展开下方）
+       → ① TNR 是什么（共同落点）→ ② 只投喂 vs 投喂＋绝育（数据曲线待补）
+       → ③ 猫的 TNR 七步（可勾选，纯 CSS 计数）→ ④ 狗 · 差异路径
+       → ⑤ 不能碰！（三条红线）→ ⑥ 术语图解
+       「知道，直接答题」去 myths.html；其余跳转全部是页内锚点，无 JS。 -->
+  <main class="cl-main cl-main--tnr" id="main">
+
+    <!-- ===== 开局提问区：问题居中占视口中部；点「知道，继续了解 / 不了解」前，
+         下方全部内容隐藏（纯 CSS :has + :target 开关，见 components.css 尾部）。
+         「知道，直接答题」直接去 myths.html，不展开本页。 ===== -->
+    <section class="cl-gate" aria-labelledby="gate-title">
+      <h1 class="cl-hero__title" id="gate-title">你知道 <em>TNR</em> 吗？</h1>
+
+      <div class="cl-fork">
+        <a class="cl-btn" href="#origin">知道，继续了解</a>
+        <a class="cl-btn" href="#tnr-intro">不了解</a>
+        <a class="cl-btn cl-btn--primary" href="myths.html">知道，直接答题</a>
+      </div>
+
+      <!-- 详情态（点选项展开后）右侧空白处的猫背影线稿，开屏与窄屏隐藏（样式见 components.css） -->
+      <img class="dl-gate-cat" src="assets/img/doodles/cat-back.png" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ===== ① TNR 是什么：两个按钮的共同落点（cl-reveal = 点按钮前隐藏） ===== -->
+    <section class="cl-section cl-block cl-reveal" id="tnr-intro" tabindex="-1"
+             aria-labelledby="tnr-intro-title">
+      <h2 class="cl-section__title" id="tnr-intro-title">TNR 是什么</h2>
+      <p class="cl-tnr-full">TNR = <span class="tnr-w tnr-trap">Trap 抓捕</span> · <span class="tnr-w tnr-neuter">Neuter 绝育</span> · <span class="tnr-w tnr-return">Return 放归</span></p>
+      <p class="cl-tnr-def">TNR（Trap–Neuter–Return，诱捕—绝育—放归）是国际公认的流浪猫种群管理策略：系统诱捕一定区域内的流浪猫，由执业兽医实施绝育后原址放归，使其继续占据原有领地而不再繁殖。以绝育替代捕杀与迁离，通过持续降低出生率实现种群数量的自然收敛，兼顾动物福利与公共卫生。</p>
+    </section>
+
+    <!-- ===== ② 只投喂 vs 投喂＋绝育（数据曲线待找到可靠数据后再生成，先空着） ===== -->
+    <section class="cl-section cl-block cl-reveal" id="origin" tabindex="-1"
+             aria-labelledby="origin-title">
+
+      <h2 class="cl-section__title" id="origin-title">只投喂，和投喂＋绝育，差在哪</h2>
+
+      <div class="cl-versus">
+        <div class="cl-note is-warn">
+          <p class="cl-note__title">只投喂</p>
+          <p class="cl-note__text">今天活下来了，继续发情产崽。猫一年能生 2~3 窝，每窝 4~6 只，
+            幼猫 6 月龄左右就能再繁殖。喂得越好，活下来的幼猫越多，这一群只会越滚越大。</p>
+        </div>
+        <div class="cl-note is-tip">
+          <p class="cl-note__title">投喂＋绝育</p>
+          <p class="cl-note__text">同一只猫，从此不再添新崽。明年这时候，这里不会再多一窝。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ③ 猫的 TNR 七步：可勾选，计数为纯 CSS（见 components.css 尾部说明） ===== -->
+    <section class="cl-section cl-block cl-reveal cl-tnr-steps" id="tnr-steps" tabindex="-1"
+             aria-labelledby="tnr-steps-title">
+      <h2 class="cl-section__title" id="tnr-steps-title">猫的 TNR 七步</h2>
+
+      <ol class="cl-steps">
+
+        <li class="cl-steps__item cl-step-card" id="step-1" tabindex="-1">
+          <h3 class="cl-steps__title">识别观察</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">记录花色、体型、活动地点、出没时间</label></li>
+              <li><label><input type="checkbox">拍照建档，确认总是同一只</label></li>
+              <li><label><input type="checkbox">留意是否已剪耳、是否带崽</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-2" tabindex="-1">
+          <h3 class="cl-steps__title">确认未绝育</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">定点投喂观察，无人认领才算无主</label></li>
+              <li><label><input type="checkbox">没有剪耳，也没有绝育痕迹</label></li>
+              <li><label><input type="checkbox">幼猫未断奶的话，先等母猫，不做这一段</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-3" tabindex="-1">
+          <h3 class="cl-steps__title">诱捕</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">提前两三天定点定时投喂，建立信任</label></li>
+              <li><label><input type="checkbox">诱捕当天停喂，饿约 12 小时再开笼，饵料放笼最深处</label></li>
+              <li><label><input type="checkbox">备好诱捕笼和航空箱，全程不徒手抓</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-4" tabindex="-1">
+          <h3 class="cl-steps__title">送医</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">预约能做流浪猫绝育的执业兽医</label></li>
+              <li><label><input type="checkbox">术前按医嘱禁食禁水，幼猫另遵医嘱</label></li>
+              <li><label><input type="checkbox">用航空箱运输，锁扣确认</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-5" tabindex="-1">
+          <h3 class="cl-steps__title">术后恢复</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">公猫静养 1~2 天，母猫 2~3 天</label></li>
+              <li><label><input type="checkbox">航空箱/笼内垫好尿垫，保持温暖安静</label></li>
+              <li><label><input type="checkbox">观察伤口和呼吸，异常立即联系兽医</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-6" tabindex="-1">
+          <h3 class="cl-steps__title">原址放归</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">放回当初捕捉的原地点，不是别处</label></li>
+              <li><label><input type="checkbox">开笼后先走开，留它一个安静的环境</label></li>
+              <li><label><input type="checkbox">恢复定点投喂，放一碗干净的水</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+        <li class="cl-steps__item cl-step-card" id="step-7" tabindex="-1">
+          <h3 class="cl-steps__title">持续照护</h3>
+          <div class="cl-steps__text">
+            <ul class="cl-check">
+              <li><label><input type="checkbox">定点定时喂食、换水</label></li>
+              <li><label><input type="checkbox">记录剪耳猫数量，建立小档案</label></li>
+              <li><label><input type="checkbox">发现没剪耳的新面孔，回到第 1 段，再来一轮</label></li>
+            </ul>
+          </div>
+          <p class="cl-check__count" aria-hidden="true"></p>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ===== ④ 术语图解 ===== -->
+    <section class="cl-section cl-block cl-reveal" id="glossary" tabindex="-1"
+             aria-labelledby="glossary-title">
+      <h2 class="cl-section__title" id="glossary-title">术语图解</h2>
+
+      <div class="cl-glossary">
+        <ul class="cl-terms" aria-label="术语列表">
+          <li>
+            <button class="cl-term is-active" type="button" data-term="0" aria-pressed="true">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>剪耳</span>
+            </button>
+          </li>
+          <li>
+            <button class="cl-term" type="button" data-term="1" aria-pressed="false">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>诱捕笼</span>
+            </button>
+          </li>
+          <li>
+            <button class="cl-term" type="button" data-term="2" aria-pressed="false">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>社会化窗口期</span>
+            </button>
+          </li>
+          <li>
+            <button class="cl-term" type="button" data-term="3" aria-pressed="false">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>放归点</span>
+            </button>
+          </li>
+          <li>
+            <button class="cl-term" type="button" data-term="4" aria-pressed="false">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>术前禁食</span>
+            </button>
+          </li>
+          <li>
+            <button class="cl-term" type="button" data-term="5" aria-pressed="false">
+              <span class="cl-term__chip" aria-hidden="true"></span><span>航空箱</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="cl-term-panels" data-active="0">
+          <article class="cl-term-panel is-active" data-panel="0">
+            <h3 class="cl-term-panel__title">剪耳</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>在绝育手术同一台麻醉中完成，猫不额外多受一次麻药。</li>
+              <li>剪去左耳尖一小角，是国际通行的「已绝育」记号。</li>
+              <li>野外一眼可辨，避免再次诱捕、重复开刀。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-ear-notch.jpg" alt="剪耳图示">
+            </div>
+          </article>
+          <article class="cl-term-panel" data-panel="1">
+            <h3 class="cl-term-panel__title">诱捕笼</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>踏板触发式笼门，猫进笼取食时自动关门。</li>
+              <li>全程不徒手抓，减少应激与咬抓风险。</li>
+              <li>只用于诱捕阶段，饵料放在笼子最深处。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-trap-cage.jpg" alt="诱捕笼图示">
+            </div>
+          </article>
+          <article class="cl-term-panel" data-panel="2">
+            <h3 class="cl-term-panel__title">社会化窗口期</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>幼猫 2~7 周龄是认人期，接触越正向越好。</li>
+              <li>这一阶段多接触人，长大后更适合找领养。</li>
+              <li>错过窗口期，成年后更难亲人。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-socialization.jpg" alt="社会化窗口期图示">
+            </div>
+          </article>
+          <article class="cl-term-panel" data-panel="3">
+            <h3 class="cl-term-panel__title">放归点</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>放回原捕捉地点，猫有领地记忆，换地方活不下来。</li>
+              <li>附近要有稳定食物来源和可躲藏的遮蔽处。</li>
+              <li>远离主干道，避开车撞等危险。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-release-site.jpg" alt="放归点图示">
+            </div>
+          </article>
+          <article class="cl-term-panel" data-panel="4">
+            <h3 class="cl-term-panel__title">术前禁食</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>麻醉会抑制吞咽反射，胃里有食物易呕吐窒息。</li>
+              <li>术前按医嘱禁食禁水数小时。</li>
+              <li>幼猫、病猫体质特殊，另遵兽医医嘱。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-fasting.jpg" alt="术前禁食图示">
+            </div>
+          </article>
+          <article class="cl-term-panel" data-panel="5">
+            <h3 class="cl-term-panel__title">航空箱</h3>
+            <div class="cl-term-panel__body">
+              <ul class="cl-term-points">
+              <li>硬质便携箱带安全锁扣，防止途中逃脱。</li>
+              <li>透气孔保证空气流通，可固定减少晃动。</li>
+              <li>术前送医、术后回家全程运输专用。</li>
+            </ul>
+              <img class="cl-term-figure" src="assets/img/term-carrier.jpg" alt="航空箱图示">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ⑤ 狗 · 差异路径 ===== -->
+    <section class="cl-section cl-block cl-reveal cl-dog-path" id="dog-path" tabindex="-1"
+             aria-labelledby="dog-path-title">
+      <h2 class="cl-section__title" id="dog-path-title">狗的差异路径</h2>
+
+      <p>犬只放归涉及公共安全和狂犬免疫风险，主流做法是「收容 → 绝育免疫 → 领养」三步走。</p>
+
+      <div class="cl-note is-warn">
+        <p class="cl-note__title">为什么不能照搬 TNR</p>
+        <ul>
+          <li>狂犬病传播角色不同——犬是人感染狂犬病的主要传染源，免疫优先于放归；</li>
+          <li>公共安全风险不同——大型犬的攻击风险需要归口管理；</li>
+          <li>法规归口不同——犬只管理有明确属地部门，猫没有。</li>
+        </ul>
+      </div>
+
+      <ol class="cl-steps">
+        <li class="cl-steps__item">
+          <h3 class="cl-steps__title">联系收容</h3>
+          <p class="cl-steps__text">拨打当地收容所或城管/公安部门电话，说清地点和狗的状态；狗比猫亲人，尽量现场等工作人员到场。</p>
+        </li>
+        <li class="cl-steps__item">
+          <h3 class="cl-steps__title">收容期间</h3>
+          <p class="cl-steps__text">正规收容会安排绝育和免疫，这同样是从源头减少流浪犬。</p>
+        </li>
+        <li class="cl-steps__item">
+          <h3 class="cl-steps__title">推动领养</h3>
+          <p class="cl-steps__text">在本地群、朋友圈转发它的信息，帮它等一个家。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== ⑥ 不能碰！三条红线 ===== -->
+    <section class="cl-section cl-block cl-reveal cl-redline" id="redline" tabindex="-1"
+             aria-labelledby="redline-title">
+      <h2 class="cl-section__title" id="redline-title">不能碰！</h2>
+
+      <div class="cl-redlines">
+        <div class="cl-note is-warn">
+          <p class="cl-note__title">不异地放归</p>
+          <p class="cl-note__text">猫有领域性。把绝育后的猫丢到陌生地方，它得重新找食、找藏身处，
+            还要和当地原有的猫争地盘——多数活不下来，等于换个地方死。</p>
+        </div>
+
+        <div class="cl-note is-warn">
+          <p class="cl-note__title">不徒手抓</p>
+          <p class="cl-note__text">用诱捕笼或航空箱，别徒手抓：猫应激会咬抓、犬只还有狂犬暴露风险，一旦被抓咬，立即冲洗伤口 15 分钟并按暴露处置流程就医。</p>
+        </div>
+
+        <div class="cl-note is-warn">
+          <p class="cl-note__title">绝育必须由执业兽医实施</p>
+          <p class="cl-note__text">麻醉与手术有专业门槛，非兽医操作是违法且致命的。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ⑦ 页尾出口：两个去处，读完这页的人不是「遇到了一只」就是「想帮忙」 ===== -->
+    <section class="cl-section cl-block cl-reveal" id="go" aria-label="接下来做什么">
+      <div class="cl-fork">
+        <a class="cl-btn cl-btn--primary" href="myths.html">了解了，答题检测一下 →</a>
+        <a class="cl-btn" href="action.html">我想帮忙，找本地组织 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：免责与信息时效，右下角小字，7 个页面内容必须完全一致 -->
+  <footer class="cl-footer">
+    <div class="cl-footer__inner">
+      <p class="cl-footer__line">本站内容用于科普与行动指引，不构成医疗诊断或法律意见。</p>
+      <p class="cl-footer__line">信息截至 2026 年 12月，机构联系方式请电话核实。</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js?v=20261215k"></script>
+  <script src="js/modules/glossary.js?v=20261215k"></script>
+  <!-- 返回答题箭头：有答题进度（cl.myths.resume）时才显示，由下面的脚本控制 -->
+  <a class="cl-return-arrow" href="myths.html?resume=1" aria-label="返回答题" hidden>
+    <svg viewBox="0 0 152 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon class="shape" points="2,8 112,8 112,2 150,22 112,42 112,36 2,36"/>
+      <text class="word" x="14" y="28">返回答题</text>
+    </svg>
+  </a>
+  <script>
+  (function () {
+    var ret = document.querySelector('.cl-return-arrow');
+    if (!ret) return;
+    if (/[?&]from=quiz/.test(location.search)) ret.hidden = false;
+  })();
+  </script>
+</body>
+</html>

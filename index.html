@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>互动影游｜流浪动物救助科普</title>
+  <meta name="description" content="打开网站，先玩互动影游《十一点半》。点击封面进入游戏，玩完回到这里，继续看流浪动物救助科普。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+  <link rel="stylesheet" href="css/layout.css?v=20261224">
+  <link rel="stylesheet" href="css/components.css?v=20261225">
+  <style>
+    /* 互动影游入口页：封面入口与全屏游戏层都写在这里，不动公共样式 */
+    .cl-game-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--sp-2); padding: var(--sp-2) max(var(--sp-3), calc((100% - var(--w-page)) / 2));
+      border-bottom: 1px solid var(--c-line-soft);
+    }
+    .cl-game-top__brand { font-weight: 800; }
+    .cl-game-top__skip { color: var(--c-muted); text-decoration: underline dashed; font-size: .9rem; }
+    .cl-game {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; min-height: calc(100dvh - 60px); padding: var(--sp-4) var(--sp-3) var(--sp-5);
+    }
+    .cl-game__title { font-size: min(var(--fs-hero-title, 44px), 8vw); margin: 0 0 var(--sp-2); transform: rotate(-1deg); }
+    .cl-game__lead { max-width: 46ch; margin: 0 0 var(--sp-3); color: var(--c-muted); }
+
+    /* 封面入口：整张封面就是进入游戏的按钮 */
+    .cl-game__cover-wrap { width: min(720px, 100%); margin: 0 0 var(--sp-2); }
+    .cl-game__cover {
+      position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+      overflow: hidden; border: 2px solid var(--c-ink); border-radius: 4px;
+      background: #0b1220; box-shadow: 8px 8px 0 rgba(44, 44, 44, .22);
+      text-decoration: none;
+      transition: transform 160ms linear, box-shadow 160ms linear;
+    }
+    .cl-game__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cl-game__cover:hover { transform: translate(-2px, -4px); box-shadow: 12px 14px 0 rgba(44, 44, 44, .22); }
+    .cl-game__cover:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 rgba(44, 44, 44, .22); }
+    .cl-game__cover:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 4px; }
+    .cl-game__cover-cta {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      max-width: calc(100% - 24px); padding: 8px 18px; border-radius: 999px;
+      background: rgba(8, 12, 20, .80); color: #fff;
+      border: 1px solid rgba(255, 255, 255, .30);
+      font-size: .9rem; font-weight: 700; letter-spacing: .08em; white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    .cl-game__more { color: var(--c-ink); font-size: .95rem; text-decoration: underline dashed; text-underline-offset: 4px; }
+    .cl-game__more:hover { color: var(--c-primary); }
+
+    /* 全屏游戏层：顶栏留「返回互动影游」，下面整块是游戏 iframe */
+    .cl-veil {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; background: #080a0f;
+    }
+    .cl-veil[hidden] { display: none !important; }
+    .cl-veil__bar {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top));
+      background: #0b1220; color: #e8eefc;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+    .cl-veil__back {
+      appearance: none; flex-shrink: 0; cursor: pointer;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .38);
+      background: rgba(255, 255, 255, .10); color: #fff;
+      font: inherit; font-size: .9rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .cl-veil__back:hover { background: rgba(255, 255, 255, .20); }
+    .cl-veil__back:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+    .cl-veil__note { flex: 1; min-width: 0; text-align: center; font-size: 12px; color: rgba(255, 255, 255, .52); }
+    .cl-veil__ext { flex-shrink: 0; color: rgba(255, 255, 255, .78); font-size: 12px; text-decoration: underline; white-space: nowrap; }
+    .cl-veil__ext:hover { color: #fff; }
+    .cl-veil__frame { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: #080a0f; }
+
+    @media (max-width: 640px) {
+      .cl-game__cover-cta { bottom: 10px; padding: 6px 12px; font-size: .78rem; letter-spacing: .04em; }
+      .cl-veil__note { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cl-game__cover { transition: none; }
+      .cl-game__cover:hover, .cl-game__cover:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl">
+    <img src="assets/img/doodles/parts/paw-b.png" style="top:9%;left:11%;width:44px;opacity:.30;transform:rotate(-22deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-d.png" style="top:15%;left:34%;width:30px;opacity:.20;transform:rotate(14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-c.png" style="top:7%;right:16%;width:38px;opacity:.32;transform:rotate(28deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-a.png" style="top:26%;right:8%;width:52px;opacity:.28;transform:rotate(-12deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/sp2.png" style="top:22%;left:24%;width:22px;opacity:.28;transform:rotate(10deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-d.png" style="top:38%;left:6%;width:34px;opacity:.28;transform:rotate(-32deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-b.png" style="top:44%;right:22%;width:29px;opacity:.20;transform:rotate(20deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/sp3.png" style="top:35%;left:44%;width:20px;opacity:.18;transform:rotate(-8deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-c.png" style="top:57%;left:15%;width:41px;opacity:.30;transform:rotate(16deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-a.png" style="top:62%;right:11%;width:47px;opacity:.20;transform:rotate(-18deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/sp1.png" style="top:55%;right:37%;width:18px;opacity:.20" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-d.png" style="top:76%;left:29%;width:33px;opacity:.28;transform:rotate(30deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-b.png" style="bottom:8%;right:29%;width:40px;opacity:.30;transform:rotate(-14deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/paw-c.png" style="bottom:12%;left:8%;width:36px;opacity:.28;transform:rotate(12deg)" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/parts/sp4.png" style="bottom:22%;right:6%;width:22px;opacity:.18;transform:rotate(20deg)" alt="" aria-hidden="true">
+  </div>
+
+  <!-- 开场：互动影游入口页。打开网站最先看到本页，点封面进入游戏，返回后仍回到这里 -->
+  <header class="cl-game-top">
+    <span class="cl-game-top__brand">流浪动物救助科普</span>
+    <a class="cl-game-top__skip" href="home.html">跳过，直接进入网站 ›</a>
+  </header>
+
+  <main class="cl-game" id="main">
+    <h1 class="cl-game__title">互动影游</h1>
+    <p class="cl-game__lead">晚上 22:40，你在回宿舍的路上遇到一只小动物。<br>接下来的每个选择，都会改变结局。</p>
+
+    <!-- 封面入口：点击整张封面进入互动影游；没有脚本时在新窗口打开，脚本接管后用全屏层内嵌 -->
+    <div class="cl-game__cover-wrap">
+      <a class="cl-game__cover" id="gameEntry"
+         href="https://filmgo.art/share/387df380c76a4363941736f1391ae63b13293fad?tenantId=1"
+         target="_blank" rel="noopener">
+        <img src="assets/img/game-cover.png" width="2048" height="1152"
+             alt="互动影游《十一点半》封面：深夜车棚的车轮下，一只狸花猫伏在湿漉漉的地面上抬头看过来">
+        <span class="cl-game__cover-cta" aria-hidden="true">▶ 点击封面，开始游戏</span>
+      </a>
+    </div>
+    <a class="cl-game__more" href="home.html">先不玩，直接看科普 ›</a>
+  </main>
+
+  <!-- 全屏游戏层：游戏结束后点顶栏「返回互动影游」回到封面页（Esc 或浏览器后退同样可返回） -->
+  <div class="cl-veil" id="gameVeil" role="dialog" aria-modal="true" aria-label="互动影游《十一点半》" hidden>
+    <div class="cl-veil__bar">
+      <button class="cl-veil__back" id="gameBack" type="button">← 返回互动影游</button>
+      <span class="cl-veil__note">游戏结束后，点左侧按钮回到封面</span>
+      <a class="cl-veil__ext" href="https://filmgo.art/share/387df380c76a4363941736f1391ae63b13293fad?tenantId=1" target="_blank" rel="noopener">新窗口打开 ↗</a>
+    </div>
+    <iframe class="cl-veil__frame" id="gameFrame" title="互动影游《十一点半》"
+            src="about:blank"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var entry = document.getElementById('gameEntry');
+      var veil = document.getElementById('gameVeil');
+      var frame = document.getElementById('gameFrame');
+      var back = document.getElementById('gameBack');
+      if (!entry || !veil || !frame || !back) return;
+
+      var gameUrl = entry.getAttribute('href');
+      var pushed = false;
+
+      function openGame(e) {
+        // 按住 Ctrl / ⌘ / Shift 或中键点击时，保留浏览器“新标签页打开”的原生行为
+        if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button !== undefined && e.button !== 0))) return;
+        e.preventDefault();
+        frame.src = gameUrl;
+        veil.hidden = false;
+        document.body.style.overflow = 'hidden';
+        try {
+          history.pushState({ clGame: 1 }, '', location.href);
+          pushed = true;
+        } catch (err) {
+          pushed = false;
+        }
+        back.focus();
+      }
+
+      function closeGame(fromPop) {
+        if (veil.hidden) return;
+        veil.hidden = true;
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+        entry.focus();
+        if (!fromPop && pushed) {
+          pushed = false;
+          try { history.back(); } catch (err) {}
+        }
+      }
+
+      entry.addEventListener('click', openGame);
+      back.addEventListener('click', function () { closeGame(false); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !veil.hidden) closeGame(false);
+      });
+
+      window.addEventListener('popstate', function () {
+        if (!veil.hidden) closeGame(true);
+      });
+
+      // 从浏览器前进/后退缓存恢复时，避免游戏层留在打开状态
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted && !veil.hidden) {
+          veil.hidden = true;
+          frame.src = 'about:blank';
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

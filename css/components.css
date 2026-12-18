@@ -1,0 +1,2339 @@
+/* 组件样式 —— 由乙维护，颜色字号一律引用 base.css 的变量
+ *
+ * 本文件新增的变量名，取值由甲在 base.css 里填：
+ *   --fs-hero-title    首页主标题字号（全站最大）
+ *   --fs-page-title    内页标题字号（比首页低一级）
+ *   --fs-h2            段标题字号（h2，比内页标题再低一级）
+ *   --fs-xs            注记、页脚小字字号
+ *   --c-accent         当前板块的填充色（像素黄）
+ *   --c-accent-ink     该填充色上的文字色
+ *   --c-pixel-shadow   像素投影色（硬投影，不模糊）
+ *   --c-grade-observe  伤情一级（观察）的色标
+ *   --c-grade-vet      伤情二级（协助送医）的色标
+ *   --c-grade-now      伤情三级（不接触）的色标
+ *
+ * 下面写成 var(--名字, 兜底值)，只是为了让页面在 base.css 填好之前能看；
+ * 甲把变量写进 base.css 后，兜底值自动失效。
+ * 三个 --c-grade-* 目前没有兜底到新增色，直接借用现有配色，
+ * 甲定义了就会自动切换，不会出现「定义了也不生效」。
+ */
+
+/* ---------- 页头 ---------- */
+
+/* 站点标识：暖橘色手绘爪印，7 页共用这一条，不用逐页改。
+   颜色写死在 SVG 里（data URI 内的填充色无法用 CSS 变量），与图片资源同理。 */
+.cl-header__mark {
+  width: 22px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23E8905A'%3E%3Cellipse cx='50' cy='64' rx='25' ry='21'/%3E%3Cellipse cx='22' cy='36' rx='11' ry='14' transform='rotate(-20 22 36)'/%3E%3Cellipse cx='42' cy='23' rx='10' ry='14'/%3E%3Cellipse cx='64' cy='25' rx='10' ry='14' transform='rotate(15 64 25)'/%3E%3Cellipse cx='82' cy='41' rx='10' ry='13' transform='rotate(28 82 41)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ---------- 内页页头 ---------- */
+
+/* 内页标题：每页只有一个 h1 */
+.cl-page__title {
+  margin: 0 0 var(--sp-2, 16px);
+  font-size: var(--fs-page-title, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* 标签式标题：injury 页只用纯文字，不要黄底和虚线框 */
+.cl-page__title--tag {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* 内页导语：一句话说明这一页解决什么问题，行长控制在易读范围内 */
+.cl-page__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--c-muted, #5C5C5C);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ---------- 首屏 ---------- */
+
+/* 首页主标题：全站最大字号，居中显示；窄屏自动换行，不横向溢出
+ *
+ * 外面的 min() 是保险丝：--fs-hero-title 现在是 clamp(2rem, 7vw, 44px)，
+ * 本身已经跟视口联动；再套一层 8vw 是兜底，防止以后变量又被改回固定值
+ * 时把页面撑宽（这个坑踩过一次，标题和页脚一起被裁）。
+ */
+.cl-hero__title {
+  margin: 0;
+  font-size: min(var(--fs-hero-title, clamp(1.75rem, 6vw, 3.25rem)), 8vw);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  /* 两行时让两行长度接近，避免出现「第二行只剩两个字」的孤行 */
+  text-wrap: balance;
+  /* 轻微斜切，像贴在墙上的便签。这条原在 base.css，按分工挪到这里 */
+  transform: rotate(-1deg);
+}
+
+/* 主按钮：与标题一起参与整组垂直居中，间距保持 48px */
+.cl-hero__cta {
+  margin: var(--sp-5, 48px) 0 0;
+}
+
+/* ---------- 按钮 ---------- */
+
+/* 通用按钮：虚线描边 + 彩色实心偏移阴影，和四个标签同一套手绘感。
+   这几条原先写在 base.css，按分工挪到这里（base.css 只留变量与重置）。
+   投影色走 --btn-shadow：普通按钮用主色，实心主按钮改用墨黑，
+   否则红底配红阴影等于没有阴影。 */
+.cl-btn {
+  --btn-shadow: var(--c-primary, #ff6b6b);
+  display: inline-block;
+  padding: var(--sp-2, 16px) var(--sp-4, 32px);
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-ink, #1A1A1A);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  /* 硬投影不模糊，才有像素/手绘质感 */
+  box-shadow: 4px 4px 0 var(--btn-shadow);
+  transition: transform 150ms linear, box-shadow 150ms linear;
+}
+
+/* 悬停：往上抬一点，投影跟着拉长 */
+.cl-btn:hover {
+  transform: translate(-1px, -3px);
+  box-shadow: 6px 7px 0 var(--btn-shadow);
+}
+
+/* 按下：压回去，投影收掉 */
+.cl-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* 键盘聚焦可见 */
+.cl-btn:focus-visible {
+  outline: 2px solid var(--c-ink, #2c2c2c);
+  outline-offset: 3px;
+}
+
+/* 系统开启「减少动态效果」时不做位移，避免前庭不适 */
+@media (prefers-reduced-motion: reduce) {
+  .cl-btn {
+    transition: none;
+  }
+
+  .cl-btn:hover,
+  .cl-btn:active {
+    transform: none;
+  }
+}
+
+/* 主按钮：填充主色。描边改墨黑、投影改墨黑，和标签选中态同一套「贴纸」逻辑 */
+.cl-btn--primary {
+  --btn-shadow: var(--c-ink, #2c2c2c);
+  background: var(--c-primary, #ff6b6b);
+  border-color: var(--c-ink, #2c2c2c);
+  color: var(--c-on-primary, #fffef5);
+}
+
+/* ---------- 页脚注记 ---------- */
+
+/* 免责与信息时效：右下角小字，行高收紧让两行贴成一小组 */
+.cl-footer__line {
+  font-size: var(--fs-xs, 12px);
+  line-height: 1.5;
+  color: var(--c-muted, #5C5C5C);
+}
+
+/* ---------- 分诊台：四个板块的切换条 ----------
+ *
+ * 四个按钮并列常驻，点哪个显示哪段，不是循序解锁。
+ *
+ * 这里用 aria-pressed 而不是 role="tab"：真正的 tabs 规范要求左右方向键
+ * 在选项间移动、Home / End 跳首尾，那套键盘逻辑必须由 JS 完整实现，
+ * 只写一半的 ARIA 比不写更糟。按钮组语义更轻，也没这个负担。
+ */
+
+.cl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: var(--sp-4, 32px);
+}
+
+/* 单个标签：手绘风扁椭圆，虚线墨框 + 奶白底 + 150ms 抬升 */
+.cl-tab {
+  padding: 15px 36px;
+  border: 2px dashed var(--c-ink);
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c-muted);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: transform 150ms linear, box-shadow 150ms linear;
+}
+
+.cl-tab:hover {
+  transform: translateY(-2px);
+  color: var(--c-ink);
+}
+
+/* 当前板块：像素黄填充 + 墨字加粗 + 右下红硬影 */
+.cl-tab.is-active {
+  background: var(--c-accent);
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--c-primary);
+}
+
+/* 键盘聚焦可见，鼠标点击不画框 */
+.cl-tab:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+/* 窄屏：四个标签放不下一行时改成 2×2，比 3+1 的断法整齐 */
+@media (max-width: 479px) {
+  .cl-tabs {
+    display: grid;
+    /* minmax(0, 1fr) 而不是 1fr：后者受内容最小宽度影响，四格会宽窄不一 */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-1, 8px);
+  }
+
+  .cl-tab {
+    padding: 6px 12px;
+  }
+}
+
+/* ---------- 分诊台：阶段容器（meet.html） ----------
+ *
+ * 四段常驻页面，JS 靠 hidden 属性切换，不新建 DOM。
+ * 本区块刻意不写 display：一旦给 .cl-stage 设了 grid / flex，
+ * hidden 的浏览器默认样式就会被覆盖而失效。base.css 里那条
+ * [hidden]{display:none!important} 就是兜这个的，别删。
+ */
+
+/* 每段与上一段之间留出呼吸，靠变量，不写死 */
+.cl-stage {
+  margin-top: var(--sp-5, 48px);
+}
+
+/* 段标题：比页面标题低一级，窄屏自动缩小。
+   HTML 里目前没有使用者，样式预留给甲填内容时用 */
+.cl-stage__title {
+  margin: 0 0 var(--sp-3, 24px);
+  font-size: var(--fs-h2, 1.375rem);
+  line-height: 1.4;
+}
+
+/* 段内正文容器：这里不加宽度限制，由甲的内容结构决定疏密 */
+.cl-stage__body {
+  margin: 0;
+}
+
+/* 段的收尾操作区（"下一步""重新判断"一类按钮的位置），同样预留给甲 */
+.cl-stage__foot {
+  margin: var(--sp-4, 32px) 0 0;
+}
+
+/* 切换段落后 JS 会把焦点移到新段（tabindex="-1"）。
+   键盘操作时给可见轮廓，程序性聚焦时不画框，避免视觉上出现意外的方框 */
+.cl-stage:focus {
+  outline: none;
+}
+
+.cl-stage:focus-visible {
+  outline: 2px solid var(--c-primary, #2E5B8A);
+  outline-offset: 8px;
+}
+
+/* 未满足条件时按钮不可点（S0 三项没勾完）。
+   去掉投影，视觉上不再像「可按下的实体」 */
+.cl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 猫 / 狗两条分支，选完物种后只显示一条 */
+.cl-branch {
+  margin-top: var(--sp-4, 32px);
+}
+
+/* S3 的 10 份清单，按 caseId 只显示一份。
+   整块做成一张便签卡：灰虚线框 + 顶部黄胶带 + 右下折角 + 黄硬影；
+   小标题带圆形序号和马克笔底纹，清单左侧虚线导引、行间分隔。 */
+.cl-case {
+  counter-reset: clstep;
+  position: relative;
+  max-width: 100%;
+  padding: 28px 28px 32px;
+  border: 2px dashed var(--c-line-soft, #c9c3b3);
+  background: var(--c-bg);
+  box-shadow: 4px 4px 0 var(--c-accent, #ffd93d);
+}
+
+/* 顶部黄胶带 */
+.cl-case::before {
+  content: ""; position: absolute; top: -11px; left: 48px;
+  width: 72px; height: 20px; background: var(--c-accent, #ffd93d);
+  border: 1px solid rgba(44,44,44,.2); transform: rotate(-3deg);
+}
+
+/* 右下角纸角翻起 */
+.cl-case::after {
+  content: ""; position: absolute; right: -2px; bottom: -2px;
+  width: 0; height: 0; border-style: solid;
+  border-width: 0 0 24px 24px;
+  border-color: transparent transparent var(--c-bg) transparent;
+}
+
+/* 小标题（后面紧跟清单的才算，排除「注意：」这类带正文的段落）：圆形序号 + 马克笔底纹 */
+.cl-case > p:has(> strong):has(+ ul) {
+  display: flex; align-items: center; gap: 9px;
+  margin: 24px 0 0; font-weight: 800;
+}
+.cl-case > p:has(> strong):has(+ ul)::before {
+  content: counter(clstep); counter-increment: clstep;
+  display: inline-grid; place-items: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c-ok, #4ecdc4); color: var(--c-ink, #2c2c2c);
+  border: 2px solid var(--c-ink, #2c2c2c); font-size: 13px;
+  transform: rotate(-4deg); box-shadow: 2px 2px 0 var(--c-accent, #ffd93d);
+}
+.cl-case > p:has(> strong):has(+ ul) strong {
+  box-shadow: inset 0 -8px 0 rgba(78,205,196,.42);
+}
+
+/* 清单：左侧虚线导引 + 行间分隔，去项目符号 */
+.cl-case > p:has(> strong):has(+ ul) + ul {
+  margin: 4px 0 0; padding: 0 0 0 33px; list-style: none;
+  border-left: 2px dashed var(--c-line-soft, #c9c3b3);
+}
+.cl-case > p:has(> strong):has(+ ul) + ul li {
+  padding: 5px 0; border-bottom: 1px dashed var(--c-rule, rgba(96,116,150,.14));
+  transition: transform 150ms linear, color 150ms linear;
+}
+.cl-case > p:has(> strong):has(+ ul) + ul li:last-child { border-bottom: 0; }
+.cl-case > p:has(> strong):has(+ ul) + ul li:hover {
+  transform: translateX(4px); color: var(--c-ink, #2c2c2c);
+}
+
+/* 重新判断：青绿硬影；悬停/聚焦变深墨实心白字 */
+.cl-case > .cl-stage__foot .cl-btn { --btn-shadow: var(--c-ok, #4ecdc4); }
+.cl-case > .cl-stage__foot .cl-btn:hover,
+.cl-case > .cl-stage__foot .cl-btn:focus-visible {
+  background: var(--c-ink, #2c2c2c); color: var(--c-bg, #fffef5);
+  border-color: var(--c-ink, #2c2c2c);
+  transform: translate(-1px, -3px) rotate(-.5deg);
+  box-shadow: 6px 7px 0 var(--c-ok, #4ecdc4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-case > p:has(> strong):has(+ ul) + ul li,
+  .cl-case > .cl-stage__foot .cl-btn { transition: none; }
+  .cl-case > p:has(> strong):has(+ ul) + ul li:hover,
+  .cl-case > .cl-stage__foot .cl-btn:hover { transform: none; }
+}
+
+/* S3 的空状态：十份清单都还藏着时给一句话，避免用户直接点「三步清单」看到一片空白。
+   用 :has() 判断，打开任意一份清单后这句自动消失，甲的 JS 不需要配合改。
+   老浏览器不支持 :has() 时会一直显示这句话，清单照常工作，不属于报错状态。 */
+.cl-case-empty {
+  margin: 0;
+  color: var(--c-muted, #a98d16);
+}
+
+.cl-stage:has(.cl-case:not([hidden])) .cl-case-empty {
+  display: none;
+}
+
+/* ---------- 分诊台：甲填写的内容区（S0–S3） ----------
+ *
+ * base.css 的重置把所有 p / ul 的 margin 和 padding 都清零了，
+ * 甲的内容又是大量 <p> <ul> 堆起来的，不补回间距就会挤成一坨，
+ * 段与段之间完全看不出层次。这里只补节奏，不改任何颜色字号。
+ */
+
+.cl-stage__body > * + *,
+.cl-branch > * + *,
+.cl-case > * + * {
+  margin-top: var(--sp-2, 16px);
+}
+
+/* 收尾按钮区要更大的间距，用更高权重从上面那条里摘出来 */
+.cl-stage__body > .cl-stage__foot,
+.cl-branch > .cl-stage__foot,
+.cl-case > .cl-stage__foot {
+  margin-top: var(--sp-4, 32px);
+}
+
+/* 列表：重置把 padding 清零后圆点会跑到容器外，这里补回缩进并显式给项目符号 */
+.cl-stage__body ul,
+.cl-branch ul,
+.cl-case ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.cl-stage__body li + li,
+.cl-branch li + li,
+.cl-case li + li {
+  margin-top: 4px;
+}
+
+/* 分支内的小标题（猫 / 狗） */
+.cl-branch h3 {
+  margin: 0 0 var(--sp-3, 24px);
+  font-size: 1.125rem;
+}
+
+/* S0 观察清单：旧版涂鸦风文本框 + 可勾选行（meet.html） */
+.cl-stage__body ul.cl-checklist {
+  background: var(--c-bg);
+  border: 3px dashed var(--c-line);
+  border-radius: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  box-shadow: 5px 5px 0 var(--c-accent);
+  list-style: none;
+}
+.cl-checklist li { border-bottom: 2px dashed var(--c-rule); }
+.cl-checklist li:last-child { border-bottom: 0; }
+.cl-checklist li + li { margin-top: 0; }
+.cl-checklist label {
+  display: flex; gap: 10px; align-items: center;
+  padding: 9px 0; cursor: pointer;
+}
+.cl-checklist input {
+  appearance: none; flex: none;
+  width: 16px; height: 16px;
+  border: 2px solid var(--c-line); border-radius: 2px;
+  cursor: pointer;
+}
+.cl-checklist input:checked { border-color: var(--c-ok); }
+.cl-checklist input:checked::after {
+  content: ""; display: block;
+  width: 8px; height: 4px; margin: 2px 0 0 1px;
+  border-left: 3px solid var(--c-ok); border-bottom: 3px solid var(--c-ok);
+  transform: rotate(-45deg);
+}
+.cl-checklist input:focus-visible {
+  outline: 2px solid var(--c-primary); outline-offset: 2px;
+}
+
+/* S1 看/问/等：旧版涂鸦风灰虚线文本框（meet.html），竖排不并排 */
+.cl-stage__body p.cl-step-box {
+  background: var(--c-bg);
+  border: 3px dashed var(--c-line-soft);
+  border-radius: 2px;
+  padding: var(--sp-2, 16px);
+  box-shadow: 5px 5px 0 var(--c-accent);
+}
+/* 结论与上方空一行；结论字号与 h2 一致 */
+.cl-stage__body > p.cl-gap { margin-top: var(--sp-5, 48px); }
+.cl-stage__body > p.cl-ask { font-size: var(--fs-h2, 1.375rem); }
+
+/* S0 清单 + S1 看/问/等：涂鸦风 150ms 微交互 */
+.cl-checklist li { transition: background-color 150ms linear, padding-left 150ms linear; }
+.cl-checklist li:hover { background: rgba(255,217,61,.3); padding-left: 8px; }
+.cl-checklist input { transition: transform 150ms linear, background-color 150ms linear; }
+.cl-checklist li:hover input { transform: scale(1.15) rotate(-3deg); }
+.cl-checklist input:checked { background: rgba(78,205,196,.18); }
+.cl-checklist li:has(input:checked) label { color: rgba(44,44,44,.55); }
+.cl-step-box { transition: transform 150ms linear, box-shadow 150ms linear; }
+.cl-step-box:hover { transform: translate(-2px,-3px) rotate(-.4deg); box-shadow: 5px 8px 0 var(--c-ok); }
+
+/* 误区 + 主判据：一个淡灰虚线框，内部虚线分隔；关键词黄底 + 两类 strong 分色波浪线 */
+.cl-keypoints {
+  margin-top: var(--sp-5,48px);
+  border: 2px dashed var(--c-line-soft); border-radius: 2px;
+  background: var(--c-bg); padding: 16px 20px;
+}
+.cl-keypoints p { margin: 0; }
+.cl-keypoints p + p { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--c-rule); }
+.cl-keypoints strong { color: var(--c-ink); text-underline-offset: 4px; }
+.cl-keypoints .cl-myth strong { text-decoration: underline wavy var(--c-primary); }
+.cl-keypoints .cl-key strong { text-decoration: underline wavy var(--c-ok); }
+.cl-keypoints .hl { background: linear-gradient(transparent 52%, var(--c-accent) 52%); padding: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-checklist li, .cl-checklist input, .cl-step-box, .cl-tab { transition: none; }
+  .cl-checklist li:hover input, .cl-step-box:hover, .cl-tab:hover { transform: none; }
+}
+
+/* ---------- 分诊台：S2 状态选项卡片（meet.html） ----------
+ *
+ * 沿用旧版涂鸦风 .opt 视觉：奶白底 + 墨黑虚线 + 黄色硬影，
+ * 悬停换青影上浮、按下压回。钩子 data-case，id 不参与。
+ */
+
+.cl-branch[data-animal] { scroll-margin-top: 24px; }
+
+.cl-case-option {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 2px dashed var(--c-ink, #2c2c2c);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  color: rgba(44,44,44,.68);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--c-accent, #ffd93d);
+  transition: transform 150ms linear, border-color 150ms linear, box-shadow 150ms linear;
+}
+
+/* 情况标题独占一行、字号比正文大 */
+.cl-case-option strong {
+  display: block;
+  font-size: 19px;
+  color: var(--c-ink, #2c2c2c);
+}
+
+.cl-case-option:hover {
+  border-color: var(--c-ok, #4ecdc4);
+  transform: translateY(-3px) rotate(-.5deg);
+  box-shadow: 5px 5px 0 var(--c-ok, #4ecdc4);
+}
+
+.cl-case-option:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cl-case-option:focus-visible {
+  outline: 2px solid var(--c-ink, #2c2c2c);
+  outline-offset: 2px;
+}
+
+/* 猫/狗按钮：旧版 level-tabs，与「返回 S1」同高，间距 10px */
+.cl-stage__body [data-pick] + [data-pick] { margin-left: 10px; }
+.cl-stage__body [data-pick] {
+  padding: var(--sp-2, 16px) var(--sp-4, 32px);
+  font-size: 1rem;
+  font-weight: 800;
+  background: var(--c-bg);
+  color: var(--c-ink, #2c2c2c);
+  border-color: var(--c-ink, #2c2c2c);
+  box-shadow: none;
+}
+.cl-stage__body [data-pick]:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--c-accent, #ffd93d);
+}
+.cl-stage__body .cl-btn--primary[data-pick] {
+  background: #e2f7f5;
+  color: #1e8f85;
+  box-shadow: 3px 3px 0 var(--c-ok, #4ecdc4);
+  transform: rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-case-option, .cl-stage__body [data-pick] { transition: none; }
+  .cl-case-option:hover, .cl-case-option:active, .cl-stage__body [data-pick]:hover { transform: none; }
+}
+
+/* ---------- 提示块（内容页通用） ----------
+ *
+ * 左边一条色条标语义，其余部分统一：不换字体不改字号，只换那一条颜色。
+ * 颜色走 --note-color 局部变量，避免为每种语义新增一个全局变量。
+ * 标题保持墨黑，不跟着色条变色 —— 红色小字在奶白底上对比度不够，读不清。
+ */
+
+.cl-note {
+  --note-color: var(--c-muted, #a98d16);
+  padding: var(--sp-3, 24px);
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-left: 8px solid var(--note-color);
+}
+
+/* 危险 / 禁止 */
+.cl-note.is-warn {
+  --note-color: var(--c-primary, #ff6b6b);
+}
+
+/* 提示 / 补充 */
+.cl-note.is-tip {
+  --note-color: var(--c-accent, #ffd93d);
+}
+
+.cl-note__title {
+  margin: 0 0 var(--sp-1, 8px);
+  font-weight: 800;
+  color: var(--c-ink, #2c2c2c);
+}
+
+.cl-note__text {
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* ---------- 来源标注 ---------- */
+
+/* 事实性表述下方必挂，7 页统一格式；颜色压到次要，不与正文抢注意力 */
+.cl-source {
+  margin-top: var(--sp-1, 8px);
+  font-size: var(--fs-xs, 12px);
+  line-height: 1.6;
+  color: var(--c-muted, #a98d16);
+}
+
+/* 来源紧跟段落或列表，间距收一半：它属于上一段的注，不是新的一段 */
+.cl-stage__body > .cl-source,
+.cl-branch > .cl-source,
+.cl-case > .cl-source {
+  margin-top: var(--sp-1, 8px);
+}
+
+/* ---------- 伤情页：照片热区与三级结果（injury.html） ----------
+ *
+ * 结构：.cl-injury[data-animal] > 小标题 + .cl-bodymap + #grade-result + 出口按钮
+ * 物种切换只改 .cl-injury 上的 data-animal，所有 [data-for] 跟着显隐；
+ * 甲的 JS 不用自己拼猫狗文案，改属性就够了。
+ */
+
+/* 物种切换：只显示当前物种的照片、热区和文案 */
+.cl-injury[data-animal="cat"] [data-for="dog"],
+.cl-injury[data-animal="dog"] [data-for="cat"] {
+  display: none;
+}
+
+/* 内页小节标题（h2） */
+.cl-section__title {
+  margin: 0 0 var(--sp-4, 32px);
+  font-size: var(--fs-h2, 1.375rem);
+}
+
+/* 段尾操作区：出口按钮靠左 */
+.cl-section__foot {
+  margin: var(--sp-5, 48px) 0 0;
+}
+
+/* 照片容器：宽度撑满、高度跟着图片走，热区才可能用百分比对齐。
+   min-height 是给「甲还没放图」时的兜底，避免整个区块塌成一条线 */
+.cl-bodymap__stage {
+  position: relative;
+  min-height: 260px;
+  margin: 0;
+  border: 3px dashed var(--c-accent, #ffd93d);
+  background: var(--c-bg, #fffef5);
+}
+
+.cl-bodymap__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 热区层：铺满照片，本身不接事件，点击全落到按钮上 */
+.cl-bodymap__spots {
+  position: absolute;
+  inset: 0;
+}
+
+/* 单个热区：胶囊形 + 虚线框，颜色只做辅助，文字才是主要区分 */
+.cl-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 56px;
+  padding: 6px 12px;
+  border: 2px dashed var(--c-ink, #2c2c2c);
+  border-radius: 999px;
+  background: var(--c-accent, #ffd93d);
+  color: var(--c-accent-ink, #2c2c2c);
+  font: inherit;
+  font-size: var(--fs-xs, 12px);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 120ms linear, box-shadow 120ms linear;
+}
+
+/* 高风险部位（口腔、表现）：换主色，文字仍是「口腔」「表现」，不靠颜色单独表意 */
+.cl-hotspot--alert {
+  background: var(--c-primary, #ff6b6b);
+  color: var(--c-on-primary, #fffef5);
+}
+
+.cl-hotspot:hover,
+.cl-hotspot.is-current {
+  box-shadow: 3px 3px 0 var(--c-ink, #2c2c2c);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.cl-hotspot:focus-visible {
+  outline: 2px solid var(--c-ink, #2c2c2c);
+  outline-offset: 3px;
+  box-shadow: 3px 3px 0 var(--c-ink, #2c2c2c);
+}
+
+/* 热区坐标：相对照片的百分比，甲换图后按实际位置改这几个数就行，
+   不用动 HTML。同一 data-region 在猫狗两套图里位置不同，所以分开写。
+   两张照片都裁到主体（去掉了四周大片空背景），坐标按裁后的构图定：
+   猫头在最左 0~15%，狗头在 0~13%，所以耳朵、眼鼻、口腔的 left 都很小。 */
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="ear"]   { left: 12%; top: 9%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="nose"]  { left: 5.5%; top: 24%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="mouth"] { left: 6.5%; top: 32%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="coat"]  { left: 44%; top: 36%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="belly"] { left: 47%; top: 62%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="limb"]  { left: 25%; top: 89%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="gait"]  { left: 72%; top: 90%; }
+.cl-bodymap__spots[data-for="cat"] .cl-hotspot[data-region="tail"]  { left: 92%; top: 72%; }
+
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="ear"]   { left: 20%; top: 10%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="nose"]  { left: 5%; top: 20%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="mouth"] { left: 8%; top: 27%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="coat"]  { left: 52%; top: 32%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="belly"] { left: 52%; top: 55%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="limb"]  { left: 27%; top: 84%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="gait"]  { left: 72%; top: 88%; }
+.cl-bodymap__spots[data-for="dog"] .cl-hotspot[data-region="tail"]  { left: 88%; top: 57%; }
+
+.cl-animal-switch {
+  display: flex;
+  gap: var(--sp-2, 16px);
+  margin-top: var(--sp-3, 24px);
+}
+/* 按钮现在移到照片上方，靠下间距与照片分开 */
+.cl-bodymap > .cl-animal-switch { margin-bottom: var(--sp-3, 24px); }
+
+.cl-animal-btn {
+  min-width: 72px;
+  padding: 6px 18px;
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-muted, #a98d16);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cl-animal-btn.is-active {
+  background: var(--c-accent, #ffd93d);
+  border-color: var(--c-ink, #2c2c2c);
+  color: var(--c-accent-ink, #2c2c2c);
+  box-shadow: 3px 3px 0 var(--c-pixel-shadow, var(--c-primary, #ff6b6b));
+}
+
+.cl-animal-btn:focus-visible {
+  outline: 2px solid var(--c-ink, #2c2c2c);
+  outline-offset: 3px;
+}
+
+/* 三级结果：默认 hidden，点热区后由甲的 JS 打开 */
+.cl-grade-list {
+  margin-top: var(--sp-4, 32px);
+}
+
+/* 单级卡片：左边一条实心色条标级别，外面仍是虚线框。
+   色条只用 --grade-color 一个变量控制，三级不各写一套颜色 */
+.cl-grade {
+  --grade-color: var(--c-muted, #a98d16);
+  padding: var(--sp-3, 24px);
+  border: 3px dashed var(--c-ink, #2c2c2c);
+  border-left: 8px solid var(--grade-color);
+}
+
+.cl-grade + .cl-grade {
+  margin-top: var(--sp-2, 16px);
+}
+
+.cl-grade--observe {
+  --grade-color: var(--c-grade-observe, var(--c-muted, #a98d16));
+}
+
+.cl-grade--vet {
+  --grade-color: var(--c-grade-vet, var(--c-accent, #ffd93d));
+}
+
+.cl-grade--now {
+  --grade-color: var(--c-grade-now, var(--c-primary, #ff6b6b));
+}
+
+/* 级别徽标：文字始终是「观察 / 协助送医 / 不接触」，颜色只做辅助 */
+.cl-grade__badge {
+  display: inline-block;
+  margin: 0 0 var(--sp-2, 16px);
+  padding: 5px 16px;
+  border: 2px dashed var(--grade-color);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* 命中当前热区的那一级：加硬投影 + 加粗色条，一眼能看出结论 */
+.cl-grade.is-current {
+  border-left-width: 14px;
+  box-shadow: 6px 6px 0 var(--c-pixel-shadow, var(--c-primary, #ff6b6b));
+}
+
+.cl-grade__body > * + * {
+  margin-top: var(--sp-2, 16px);
+}
+
+/* 升级提示：小一号，但颜色不能压到浅橄榄——12px 的 #a98d16 在奶白底上
+   只有 3.3:1，这段是「什么时候该升级处理」的判断依据，必须读得清 */
+.cl-grade__next {
+  font-size: 0.8125rem;
+  color: var(--c-ink, #2c2c2c);
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-hotspot {
+    transition: none;
+  }
+
+  .cl-hotspot:hover,
+  .cl-hotspot.is-current {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 窄屏：把热区从照片上摘下来，改成照片下方两列的按钮列表。
+   350px 宽的照片上塞 8 个胶囊，必然互相压住、点不准，
+   与其硬压字号，不如换一种排法——位置信息在窄屏上本来就没用。 */
+@media (max-width: 639px) {
+  .cl-bodymap__spots {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-1, 8px);
+    margin-top: var(--sp-2, 16px);
+  }
+
+  .cl-hotspot {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    transform: none;
+  }
+
+  .cl-hotspot:hover,
+  .cl-hotspot:focus-visible,
+  .cl-hotspot.is-current {
+    transform: none;
+  }
+
+  .cl-animal-btn {
+    min-width: 64px;
+  }
+}
+
+/* ---------- 分步清单（通用） ----------
+ *
+ * 用于有先后顺序的内容：被咬抓之后的处置、明天要做的几件事。
+ * 序号由计数器生成，HTML 里不写「1.」「2.」：增删条目会自动重排，
+ * 也不会出现「调了顺序忘了改数字」这种错。
+ */
+
+.cl-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cl-step;
+}
+
+.cl-steps__item {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: cl-step;
+}
+
+.cl-steps__item + .cl-steps__item {
+  margin-top: var(--sp-3, 24px);
+}
+
+/* 序号方块：黄底 + 虚线框 + 硬投影，与标签、按钮同一套手绘感。
+   用 ::before 而不是 list-style，是因为浏览器默认序号做不出方块底。 */
+.cl-steps__item::before {
+  content: counter(cl-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--c-ink, #2c2c2c);
+  background: var(--c-accent, #ffd93d);
+  color: var(--c-accent-ink, #2c2c2c);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--c-pixel-shadow, #ff6b6b);
+}
+
+.cl-steps__title {
+  margin: 0 0 var(--sp-1, 8px);
+  font-weight: 800;
+}
+
+.cl-steps__text {
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* ---------- 被咬抓处置区（injury.html） ----------
+ * 与分级结果并列：分级回答「它要不要就医」，这里回答「我自己被抓了怎么办」。
+ * 整节初始隐藏，点猫狗伤口后才露标题，点标题再展开。
+ */
+
+/* 整节外框：淡灰虚线 + 微微不规则圆角，手绘不呆板 */
+.cl-bite {
+  position: relative;
+  padding: 40px 38px 32px;
+  border: 2px dashed var(--c-line-soft);
+  border-radius: 9px 5px 10px 4px;
+}
+.cl-bite.is-hidden { display: none; }
+
+/* 标题：轻微旋转 + 一条随性的手绘波浪下划线，可点击展开 */
+.cl-bite > .cl-section__title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0;
+  font-size: 30px;
+  transform: rotate(-1deg);
+  cursor: pointer;
+}
+.cl-bite > .cl-section__title::before { content: "✎ "; color: var(--c-ok); font-size: .8em; }
+.cl-bite.is-open > .cl-section__title::before { content: "▾ "; }
+.cl-bite > .cl-section__title::after {
+  content: "";
+  position: absolute;
+  left: 2px; right: -8px; bottom: -7px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='7' viewBox='0 0 180 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4 c 20 -3 40 2 60 -1 s 45 3 65 0 s 40 2 53 -1' fill='none' stroke='%23ff6b6b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 7px no-repeat;
+}
+
+/* 折叠内容：各块之间统一 32px；来源小字 16px；出口按钮 48px */
+#bite-body { margin-top: var(--sp-4, 32px); }
+.cl-bite.is-collapsed > #bite-body { display: none; }
+#bite-body > * + * { margin-top: var(--sp-4, 32px); }
+#bite-body > .cl-source { margin-top: var(--sp-2, 16px); font-style: italic; }
+#bite-body > .cl-section__foot { margin-top: var(--sp-5, 48px); }
+
+/* 警告框：黑框柔化为灰虚线，标题墨黑 + 一条轻红下划线 */
+.cl-bite .cl-note.is-warn {
+  --note-color: var(--c-primary);
+  border-color: var(--c-line-soft);
+  transform: rotate(-.5deg);
+}
+.cl-bite .cl-note.is-warn .cl-note__title {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: var(--c-primary);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+/* 序号：绿色圆形，角度各不相同，去掉硬投影 */
+.cl-bite .cl-steps__item::before {
+  width: 30px; height: 30px;
+  border: 2px solid var(--c-ok);
+  border-radius: 50%;
+  background: var(--c-ok);
+  color: var(--c-ink);
+  box-shadow: none;
+}
+.cl-bite .cl-steps__item:nth-child(1)::before { transform: rotate(-6deg); }
+.cl-bite .cl-steps__item:nth-child(2)::before { transform: rotate(4deg); }
+.cl-bite .cl-steps__item:nth-child(3)::before { transform: rotate(-3deg); }
+
+/* 步骤标题：一条随性的绿色手绘下划线；步骤间用淡灰虚线分隔 */
+.cl-bite .cl-steps__title {
+  display: inline-block;
+  font-size: 19px;
+  padding-bottom: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='6' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 c 30 -3 60 2 90 -1 s 70 3 108 -1' fill='none' stroke='%234ecdc4' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 6px no-repeat;
+  transition: color 150ms linear;
+}
+.cl-bite .cl-steps__title:hover { color: var(--c-ok); }
+.cl-bite .cl-steps__item + .cl-steps__item {
+  margin-top: 0;
+  padding-top: 20px;
+  border-top: 1px dashed var(--c-line-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-bite .cl-steps__title { transition: none; }
+}
+
+/* 窄屏：序号方块的左边距收窄，正文多留出 8px 给中文行长 */
+@media (max-width: 479px) {
+  .cl-steps__item {
+    padding-left: 36px;
+  }
+
+  .cl-steps__item::before {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* =========================================================
+   source 页（源头管理）—— 落地文案时新增的内容组件
+   由内容侧补写，待乙过目后可改名或归位。
+   只复用既有变量，不新增全局变量，全部沿用「虚线框 + 硬投影」语言。
+   ========================================================= */
+
+/* ---------- 开局提问区（gate）----------
+ *
+ * 问题句放大居中占视口中部（首页 hero 同款字号）；
+ * 点「知道，继续了解 / 不了解」后（#tnr-intro 成为 target）收起为普通段落，
+ * 下方内容展开；点「知道，直接答题」直接离开本页，不展开。
+ */
+
+.cl-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(100dvh - 240px);
+}
+
+.cl-gate .cl-fork {
+  justify-content: center;
+}
+
+/* 开局三按钮：对应 BUTTON VARIANTS 前三种，各不相同 */
+/* ① Primary：白底黑字 + 墨黑虚线框 + 青影 */
+.cl-gate .cl-fork .cl-btn:nth-child(1) {
+  --btn-shadow: var(--c-ok, #4ecdc4);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  border-color: var(--c-ink);
+}
+/* ② Danger：白底红字 + 红色虚线框 + 红影 */
+.cl-gate .cl-fork .cl-btn:nth-child(2) {
+  --btn-shadow: var(--c-primary, #ff6b6b);
+  background: var(--c-bg);
+  color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+/* ③ Highlight：黄底黑字 + 墨黑虚线框 + 黑影 */
+.cl-gate .cl-fork .cl-btn:nth-child(3) {
+  --btn-shadow: var(--c-ink, #2c2c2c);
+  background: var(--c-accent, #ffd93d);
+  color: var(--c-ink);
+  border-color: var(--c-ink);
+}
+/* 提问区整体放大一档：标题字号、按钮内边距/字号、按钮间距 */
+.cl-gate .cl-hero__title { font-size: min(clamp(2rem, 7vw, 3.75rem), 9vw); }
+.cl-gate .cl-fork { gap: 20px; margin-top: 32px; }
+.cl-gate .cl-fork .cl-btn { padding: 20px 40px; font-size: 1.125rem; }
+
+/* 问题句里的 TNR：马克红加重，字号跟随 .cl-hero__title */
+.cl-gate .cl-hero__title em {
+  font-style: normal;
+  color: var(--c-primary, #ff6b6b);
+}
+
+/* ---------- 揭晓开关（reveal）----------
+ *
+ * 六个内容板块默认可见：不支持 :has() 的浏览器照常能读完整页，
+ * 与 .cl-case-empty 的降级策略一致。
+ * 支持 :has() 时，未点「继续了解 / 不了解」前下方全部隐藏；
+ * 点了之后（任一 .cl-reveal 成为 target）展开，提问区收起为普通块。
+ * 判定用 .cl-reveal:target 而不是 #tnr-intro:target：
+ * ① 「知道」跳 #origin、「不了解」跳 #tnr-intro，两个入口落在不同块，判定要都认；
+ * ② 从别页直接带锚点进来（source.html#tnr-steps）时内容也应当展开，
+ *    只认 #tnr-intro 会让这种深链接进来看到一片空白。
+ */
+@supports selector(:has(*)) {
+  .cl-main:not(:has(.cl-reveal:target)) .cl-reveal {
+    display: none;
+  }
+
+  .cl-main:has(.cl-reveal:target) .cl-gate {
+    position: relative; /* 作为详情态猫背影 .dl-gate-cat 的定位参照 */
+    min-height: 0;
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: var(--sp-5, 48px);
+  }
+}
+
+/* 源头管理页详情态：提问区收窄后，右侧空白处的猫背影线稿（仅点选项展开后显示）。
+   开屏时隐藏；窄屏右侧放不下时整只隐藏（纯装饰，pointer-events:none 不挡点击）。 */
+.dl-gate-cat {
+  display: none;
+}
+@supports selector(:has(*)) {
+  .cl-main:has(.cl-reveal:target) .dl-gate-cat {
+    display: block;
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(132px, 18vw, 220px);
+    opacity: .46;
+    pointer-events: none;
+  }
+}
+@media (max-width: 860px) {
+  .dl-gate-cat {
+    display: none !important;
+  }
+}
+
+/* 内容块内部纵向节奏：只作用于 source 页带 .cl-block 的 section，
+   不碰 injury 的 .cl-bite，也不影响其他页的 .cl-section */
+.cl-block > * + * {
+  margin-top: var(--sp-4, 32px);
+}
+
+/* 小标题自带 32px 下边距，和上一条叠加会变成 64px，这里清掉，统一走 32px */
+.cl-block > .cl-section__title {
+  margin-bottom: 0;
+}
+
+/* 源头管理页（.cl-main--tnr）：板块标题与步骤小标题放大、板块间距加大 */
+.cl-main--tnr .cl-block > .cl-section__title { font-size: clamp(1.625rem, 4vw, 1.875rem); }
+.cl-main--tnr .cl-block .cl-steps__title { font-size: 1.25rem; }
+.cl-main--tnr .cl-block + .cl-block { margin-top: 72px; }
+
+/* 来源是上一块的注脚，不是新的一块：拉回 8px，别被 > * + * 顶成 32px */
+.cl-block > .cl-source {
+  margin-top: var(--sp-1, 8px);
+}
+
+/* 页内锚点跳转后目标块会获得焦点，浏览器默认给 1px 黑框，看着像排错的边框。
+   TNR 页已按要求去掉焦点外框（.cl-reveal 不再描边），只保留步骤卡的键盘焦点提示 */
+.cl-step-card:focus-visible {
+  outline: 2px dashed var(--c-primary, #ff6b6b);
+  outline-offset: 6px;
+}
+
+/* 开局三分叉：三个按钮一行并列，窄屏竖排全宽 */
+.cl-fork {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2, 16px);
+  margin-top: var(--sp-3, 24px);
+}
+
+@media (max-width: 479px) {
+  .cl-fork {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cl-fork .cl-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ② 只投喂 vs 投喂＋绝育：对比卡容器（卡片本体复用 .cl-note） */
+.cl-versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2, 16px);
+}
+
+/* 「钉标签」样式：整圈虚线框 + 顶部一枚图钉 + 右下硬投影。
+   覆盖 .cl-note 左侧的 8px 实心色条（本块写在文件末尾，同权重后者生效） */
+.cl-versus .cl-note {
+  position: relative;
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-left: 2px dashed var(--c-line, #2c2c2c);
+  box-shadow: 4px 4px 0 var(--c-pixel-shadow, #ff6b6b);
+  transition: transform 200ms linear, box-shadow 200ms linear;
+}
+/* 两张对比贴纸：轻微反向倾斜，hover 回正上浮 */
+.cl-versus .cl-note:nth-child(1) { transform: rotate(-1.4deg); }
+.cl-versus .cl-note:nth-child(2) { transform: rotate(1.1deg); }
+.cl-versus .cl-note.is-tip { box-shadow: 4px 4px 0 var(--c-ok, #4ecdc4); }
+.cl-versus .cl-note:hover {
+  transform: rotate(0) translateY(-4px);
+  box-shadow: 8px 8px 0 var(--c-pixel-shadow, #ff6b6b);
+}
+.cl-versus .cl-note.is-tip:hover { box-shadow: 8px 8px 0 var(--c-ok, #4ecdc4); }
+
+/* 图钉：骑在顶边正中，背景色描边让它和虚线框脱开 */
+.cl-versus .cl-note::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--c-accent, #ffd93d);
+  border: 3px solid var(--c-bg, #fffef5);
+  box-shadow: 1px 1px 0 var(--c-line, #2c2c2c);
+}
+
+/* 图钉颜色走卡片语义：只投喂红钉（警告），投喂＋绝育黄钉（提示）。
+   标题仍保持墨黑——红/黄文字在奶白底上对比度不够，是 .cl-note__title 的既定规则 */
+.cl-versus .is-warn::before {
+  background: var(--c-primary, #ff6b6b);
+}
+
+@media (max-width: 479px) {
+  .cl-versus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 提示块内部节奏与列表（②④⑤ 的 .cl-note 里带 ul 时用） */
+.cl-note > * + * {
+  margin-top: var(--sp-2, 16px);
+}
+
+.cl-note ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.cl-note li + li {
+  margin-top: 4px;
+}
+
+/* ② 数据曲线：内联 SVG 宽度自适应，不超过 520px */
+.cl-chart {
+  margin: 0;
+  max-width: 520px;
+}
+
+.cl-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ① TNR 释义行：放大加粗，三个词各打一色荧光笔底纹 */
+.cl-tnr-full {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px 0 4px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+.cl-tnr-full .tnr-w { padding: 0 4px; border-radius: 2px; }
+.cl-tnr-full .tnr-trap   { background: linear-gradient(transparent 46%, var(--c-mark-red, rgba(255,107,107,.42)) 46%); }
+.cl-tnr-full .tnr-neuter { background: linear-gradient(transparent 46%, var(--c-mark-yellow, rgba(255,217,61,.75)) 46%); }
+.cl-tnr-full .tnr-return { background: linear-gradient(transparent 46%, var(--c-mark-teal, rgba(78,205,196,.5)) 46%); }
+
+/* 五处正文统一增大一号（16px → 18px）：定义 / 对比卡 / 红线 / 狗路径 / 七步清单 */
+.cl-main--tnr .cl-tnr-def,
+.cl-main--tnr .cl-versus .cl-note,
+.cl-main--tnr .cl-redlines .cl-note,
+.cl-main--tnr .cl-dog-path .cl-note,
+.cl-main--tnr .cl-tnr-steps .cl-check label { font-size: 1.125rem; }
+
+/* ③ 勾选清单：静态 checkbox，不动态建 DOM */
+.cl-check {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cl-check li + li {
+  margin-top: var(--sp-1, 8px);
+}
+
+.cl-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.cl-check input {
+  flex: none;
+  margin-top: 5px;
+}
+
+/* 纯 CSS 勾选计数：counter 走 :checked 状态，勾一个计一个，不需要 JS。
+   每张 .cl-step-card 独立计数；display 靠 ::after 生成，
+   HTML 里 .cl-check__count 只放一个空元素并 aria-hidden。 */
+.cl-step-card {
+  counter-reset: cl-check;
+}
+
+.cl-check input[type="checkbox"]:checked {
+  counter-increment: cl-check;
+}
+
+.cl-check__count::after {
+  content: "已勾选 " counter(cl-check) " / 3";
+}
+
+.cl-check__count {
+  font-size: var(--fs-xs, 12px);
+  font-weight: 800;
+  color: var(--c-muted, #a98d16);
+}
+
+/* 步骤卡之间的分隔与内部节奏 */
+.cl-step-card + .cl-step-card {
+  border-top: 2px dashed var(--c-line, #2c2c2c);
+  margin-top: var(--sp-4, 32px);
+  padding-top: var(--sp-4, 32px);
+}
+
+.cl-step-card > * + * {
+  margin-top: var(--sp-2, 16px);
+}
+
+/* =========================================================
+   源头管理页 · 展开内容版式（source.html）
+   ---------------------------------------------------------
+   ② 对比贴纸（.cl-versus 见上）、③ 七步便签、④ 狗路径三卡、
+   ⑤ 术语图解、⑥ 红线框与页尾留白
+   ========================================================= */
+
+/* ③ 猫的 TNR 七步：竖排便签卡，微倾交替、hover 回正浮起 */
+.cl-tnr-steps .cl-steps__item {
+  padding: 16px 18px 14px 58px;
+  border: 2px dashed var(--c-line-soft, #c9c3b3);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  transition: transform 150ms linear, box-shadow 150ms linear;
+}
+.cl-tnr-steps .cl-steps__item + .cl-steps__item { margin-top: 16px; }
+.cl-tnr-steps .cl-steps__item:nth-child(odd) { transform: rotate(-0.5deg); }
+.cl-tnr-steps .cl-steps__item:nth-child(even) { transform: rotate(0.4deg); }
+.cl-tnr-steps .cl-steps__item:hover {
+  transform: rotate(0) translateY(-3px);
+  box-shadow: 5px 7px 0 var(--c-ok, #4ecdc4);
+}
+/* 七步序号改浅色系：浅奶黄底 + 豆沙红影 */
+.cl-tnr-steps .cl-steps__item::before {
+  top: 14px;
+  left: 14px;
+  background: var(--c-soft-yellow, #f0d68c);
+  box-shadow: 3px 3px 0 var(--c-soft-red, #d98f83);
+}
+.cl-tnr-steps .cl-steps__item:hover::before { transform: rotate(-8deg); }
+.cl-main--tnr .cl-check input { accent-color: var(--c-ok, #4ecdc4); width: 17px; height: 17px; }
+
+/* ④ 狗·差异路径：横排三张虚线卡，胶带 / 图钉 / 波浪线各不同 */
+.cl-dog-path .cl-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.cl-dog-path .cl-steps__item {
+  position: relative;
+  padding: 18px 20px 20px 56px;
+  border: 2px dashed var(--c-line-soft, #c9c3b3);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  transition: transform 150ms linear, box-shadow 150ms linear;
+}
+.cl-dog-path .cl-steps__item + .cl-steps__item { margin-top: 0; }
+.cl-dog-path .cl-steps__item:nth-child(1) { transform: rotate(-0.8deg); }
+.cl-dog-path .cl-steps__item:nth-child(2) { transform: rotate(0.6deg); }
+.cl-dog-path .cl-steps__item:nth-child(3) { transform: rotate(-0.5deg); }
+.cl-dog-path .cl-steps__item:hover {
+  transform: rotate(0) translateY(-4px);
+  box-shadow: 5px 7px 0 var(--c-ok, #4ecdc4);
+}
+.cl-dog-path .cl-steps__item::before {
+  top: 16px;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  font-size: 0.8125rem;
+  box-shadow: 3px 3px 0 var(--c-shadow-soft, rgba(44, 44, 44, 0.22));
+}
+.cl-dog-path .cl-steps__item:nth-child(1)::before { background: var(--c-soft-gold, #f3e3aa); }
+.cl-dog-path .cl-steps__item:nth-child(2)::before { background: var(--c-soft-teal, #b3dbd6); }
+.cl-dog-path .cl-steps__item:nth-child(3)::before { background: var(--c-soft-pink, #f2b7b1); }
+/* 卡 1：顶部一条纸胶带 */
+.cl-dog-path .cl-steps__item:nth-child(1)::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 21px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--c-tape, rgba(240, 204, 100, 0.78));
+  clip-path: polygon(0 0, 100% 0, 95% 26%, 100% 50%, 95% 74%, 100% 100%, 0 100%, 5% 74%, 0 50%, 5% 26%);
+}
+/* 卡 2：顶边一枚图钉 */
+.cl-dog-path .cl-steps__item:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--c-pin, #7fc4bf);
+  border: 3px solid var(--c-bg, #fffef5);
+  box-shadow: 1px 1px 0 var(--c-line, #2c2c2c);
+}
+/* 卡 3：标题下一条手绘波浪线 */
+.cl-dog-path .cl-steps__item:nth-child(3) .cl-steps__title {
+  display: inline-block;
+  padding-bottom: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3 q 7.5 -4 15 0 t 15 0 t 15 0 t 15 0 t 15 0 t 15 0 t 15 0 t 15 0' fill='none' stroke='%237fc4bf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 6px no-repeat;
+}
+@media (max-width: 720px) {
+  .cl-dog-path .cl-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+/* ⑤ 术语图解：左侧低饱和色块列表 + 右侧解释面板 */
+.cl-glossary {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+.cl-glossary .cl-terms {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-glossary .cl-terms li + li { margin-top: 0; }
+.cl-term {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px dashed transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-ink, #2c2c2c);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms linear, background-color 150ms linear, border-color 150ms linear, box-shadow 150ms linear;
+}
+.cl-term__chip {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--c-ink, #2c2c2c);
+  border-radius: 4px;
+  background: var(--chip, var(--c-accent, #ffd93d));
+  box-shadow: 3px 3px 0 var(--c-shadow-soft, rgba(44, 44, 44, 0.22));
+  transition: transform 150ms linear, box-shadow 150ms linear;
+}
+.cl-term:hover { transform: translateX(4px); background: var(--c-accent-soft, rgba(255, 217, 61, 0.2)); }
+.cl-term:hover .cl-term__chip {
+  transform: rotate(-5deg) translateY(-2px);
+  box-shadow: 4px 5px 0 var(--c-shadow-soft, rgba(44, 44, 44, 0.22));
+}
+.cl-term.is-active {
+  background: var(--c-bg, #fffef5);
+  border-color: var(--c-ink, #2c2c2c);
+  box-shadow: 4px 4px 0 var(--chip, var(--c-accent, #ffd93d));
+}
+.cl-term:focus-visible { outline: 2px solid var(--c-ink, #2c2c2c); outline-offset: 2px; }
+/* 六个术语色块：按顺序取低饱和六色，--chip 同时驱动选中投影与右侧标题线 */
+.cl-glossary .cl-terms li:nth-child(1) .cl-term,
+.cl-term-panels[data-active="0"] { --chip: var(--c-chip-red, #d98f83); }
+.cl-glossary .cl-terms li:nth-child(2) .cl-term,
+.cl-term-panels[data-active="1"] { --chip: var(--c-chip-blue, #8fb4d9); }
+.cl-glossary .cl-terms li:nth-child(3) .cl-term,
+.cl-term-panels[data-active="2"] { --chip: var(--c-chip-green, #93c2a1); }
+.cl-glossary .cl-terms li:nth-child(4) .cl-term,
+.cl-term-panels[data-active="3"] { --chip: var(--c-chip-orange, #e8bb79); }
+.cl-glossary .cl-terms li:nth-child(5) .cl-term,
+.cl-term-panels[data-active="4"] { --chip: var(--c-chip-purple, #b3a7d6); }
+.cl-glossary .cl-terms li:nth-child(6) .cl-term,
+.cl-term-panels[data-active="5"] { --chip: var(--c-chip-teal, #8fccc7); }
+
+.cl-term-panels {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px dashed var(--c-line-soft, #c9c3b3);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  padding: 24px 26px 26px;
+  box-shadow: 5px 5px 0 var(--chip, var(--c-accent, #ffd93d));
+  transition: box-shadow 200ms linear;
+}
+.cl-term-panel { display: none; }
+.cl-term-panel.is-active { display: block; }
+.cl-term-panel__title {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding-bottom: 5px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-bottom: 3px dashed var(--chip, var(--c-ink, #2c2c2c));
+}
+.cl-term-panel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+/* 正文要点：词 + 三条说明，字号收小让出空间给图 */
+.cl-term-points { margin: 0; padding-left: 1.1em; }
+.cl-term-points li { font-size: .9rem; line-height: 1.65; }
+.cl-term-points li + li { margin-top: .5em; }
+/* 术语配图：真实图片，按原比例铺满 */
+.cl-term-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line-soft, #c9c3b3);
+  border-radius: 2px;
+}
+@media (max-width: 820px) {
+  .cl-glossary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cl-term-panel__body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ⑥ 不能碰！三条红线：收进一个墨黑虚线大框，左侧虚线圆圈一点，右下红影 */
+.cl-redlines {
+  padding: 8px 28px 8px 22px;
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  box-shadow: 5px 5px 0 var(--c-primary, #ff6b6b);
+}
+.cl-redlines .cl-note {
+  position: relative;
+  padding: 20px 0 20px 46px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cl-redlines .cl-note + .cl-note {
+  border-top: 1px dashed var(--c-line, #2c2c2c);
+}
+.cl-redlines .cl-note::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  clip-path: none;
+}
+.cl-redlines .cl-note__title { margin-bottom: 6px; }
+.cl-redlines .cl-note > * + * { margin-top: 4px; }
+/* 交互：hover 圆圈填红、条目轻移；点一下标记「已注意」，再点取消 */
+.cl-redlines .cl-note { cursor: pointer; transition: padding-left 150ms linear, background-color 150ms linear; }
+.cl-redlines .cl-note:hover { padding-left: 52px; background: var(--c-mark-red-wash, rgba(255,107,107,.06)); }
+.cl-redlines .cl-note:hover::before { border-style: solid; border-color: var(--c-primary, #ff6b6b); transform: scale(1.15); }
+.cl-redlines .cl-note.is-marked::before {
+  content: "×"; display: grid; place-items: center;
+  border-style: solid; border-color: var(--c-primary, #ff6b6b);
+  background: var(--c-primary, #ff6b6b); color: var(--c-white, #fff); font-size: 15px; font-weight: 800; line-height: 1;
+  transform: none;
+}
+.cl-redlines .cl-note.is-marked .cl-note__title { color: var(--c-primary, #ff6b6b); }
+
+/* 红线框（现在排在术语图解之后）与页尾出口之间留大间距 */
+.cl-main--tnr .cl-redline + .cl-block { margin-top: 104px; }
+
+/* 减少动态效果：不做位移/旋转 */
+@media (prefers-reduced-motion: reduce) {
+  .cl-tnr-steps .cl-steps__item,
+  .cl-dog-path .cl-steps__item,
+  .cl-term,
+  .cl-term__chip,
+  .cl-term-panels,
+  .cl-versus .cl-note,
+  .cl-redlines .cl-note { transition: none; }
+  .cl-tnr-steps .cl-steps__item:hover,
+  .cl-dog-path .cl-steps__item:hover,
+  .cl-term:hover,
+  .cl-term:hover .cl-term__chip,
+  .cl-versus .cl-note:hover,
+  .cl-redlines .cl-note:hover::before { transform: none; }
+  .cl-redlines .cl-note:hover { padding-left: 46px; }
+}
+
+/* =========================================================
+   误区实验室（myths.html）
+   ---------------------------------------------------------
+   两段互斥：开屏 .cl-quiz-intro → 答题 .cl-quiz，显隐由 JS 切 hidden，
+   样式这边不写 display 覆盖，避免把 hidden 弄失效。
+   ========================================================= */
+
+/* ---------- ① 开屏 ---------- */
+
+/* 开屏：内容在视口里居中，别让标题孤零零吊在页面顶上。
+   用 grid + place-content 而不是 flex：flex 下每个子项会缩到内容宽度，
+   导语和提示句的换行位置会跟着字宽抖动；grid 让它们先按容器宽度排，再整体居中。
+   min-height 是减掉页头、页脚和 main 上下 padding 后的视口净高。 */
+.cl-quiz-intro {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: calc(100dvh - 260px);
+  max-width: 34em;
+  margin-inline: auto;
+  padding-block: var(--sp-4, 32px);
+  text-align: center;
+}
+
+/* 开屏标题抬到首页主标题的量级：这是一页的入口，不是普通内页题头。
+   不直接套 --fs-hero-title，那个变量本身已经是 clamp()，嵌套进 clamp 的 max 位会算得莫名其妙 */
+.cl-quiz-intro .cl-page__title {
+  font-size: clamp(1.75rem, 6vw, 44px);
+}
+
+/* 主标题在 .cl-page__title 里已有样式；导语自带 max-width: 60ch，
+   在居中容器里要再居中一次，否则会顶着左边 */
+.cl-quiz-intro .cl-page__lead {
+  margin: var(--sp-2, 16px) auto 0;
+}
+
+.cl-quiz-intro__hint {
+  margin-top: var(--sp-2, 16px);
+  color: var(--c-muted, #a98d16);
+  font-size: 0.9375rem;
+}
+
+.cl-quiz-intro__foot {
+  margin-top: var(--sp-4, 32px);
+}
+
+.cl-quiz-intro__foot .cl-btn {
+  min-width: 220px;
+}
+
+/* 回访成绩：没有记录时 JS 不给它 hidden=false，整行不占位 */
+.cl-quiz-intro__best {
+  margin-top: var(--sp-2, 16px);
+  font-size: var(--fs-xs, 12px);
+  color: var(--c-muted, #a98d16);
+}
+
+/* ---------- ② 答题 ---------- */
+
+.cl-quiz {
+  max-width: 40em;
+  margin-inline: auto;
+}
+
+/* 进度：字距拉开；字号放大到 1rem */
+.cl-quiz__progress {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--c-muted, #a98d16);
+}
+
+/* 题干：纯文本，不用文本框；用标题字体（方案一） */
+.cl-quiz__claim {
+  margin-top: 18px;
+  padding: 14px 0;
+  font-family: var(--ff-title);
+  font-size: clamp(1.0625rem, 3.4vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+.cl-quiz__claim:focus-visible {
+  outline: 2px dashed var(--c-primary, #ff6b6b);
+  outline-offset: 4px;
+}
+
+/* 选项：并排两卡 + 圆形标记；初始灰虚线框，间距拉开 */
+.cl-quiz__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+.cl-quiz__judge {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  text-align: left;
+  background: var(--c-bg, #fffef5);
+  border: 2px dashed #c9c3b3;
+  border-radius: 2px;
+  box-shadow: none;
+  color: var(--c-ink, #2c2c2c);
+}
+.cl-quiz__judge::before {
+  content: "A";
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px dashed #c9c3b3;
+  border-radius: 50%;
+  color: #a09880;
+}
+.cl-quiz__judge[data-answer="true"]::before { content: "A"; }
+.cl-quiz__judge[data-answer="false"]::before { content: "B"; }
+.cl-quiz__judge:not([aria-disabled="true"]):hover { background: rgba(44, 44, 44, .04); }
+.cl-quiz__judge-mark {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* 答后变色：靠 :has() 读反馈状态，不改 JS、不动题库 */
+.cl-quiz:has(.cl-feedback.is-right) .cl-quiz__judge.is-picked {
+  background: rgba(78, 205, 196, .16);
+  border-color: var(--c-ok, #4ecdc4);
+  box-shadow: none;
+  color: var(--c-ink, #2c2c2c);
+}
+.cl-quiz:has(.cl-feedback.is-right) .cl-quiz__judge.is-picked::before {
+  border: 2px solid var(--c-ok, #4ecdc4);
+  background: var(--c-ok, #4ecdc4);
+  color: #fff;
+}
+.cl-quiz:has(.cl-feedback.is-wrong) .cl-quiz__judge.is-picked {
+  background: rgba(255, 107, 107, .16);
+  border-color: var(--c-primary, #ff6b6b);
+  box-shadow: none;
+  color: var(--c-ink, #2c2c2c);
+}
+.cl-quiz:has(.cl-feedback.is-wrong) .cl-quiz__judge.is-picked::before {
+  border: 2px solid var(--c-primary, #ff6b6b);
+  background: var(--c-primary, #ff6b6b);
+  color: #fff;
+}
+.cl-quiz:has(.cl-feedback.is-wrong) .cl-quiz__judge:not(.is-picked) {
+  background: rgba(78, 205, 196, .16);
+  border-color: var(--c-ok, #4ecdc4);
+}
+.cl-quiz:has(.cl-feedback.is-wrong) .cl-quiz__judge:not(.is-picked)::before {
+  border: 2px solid var(--c-ok, #4ecdc4);
+  background: var(--c-ok, #4ecdc4);
+  color: #fff;
+}
+
+/* ---------- 即时反馈 ---------- */
+
+.cl-feedback {
+  margin-top: 44px;
+  padding: var(--sp-3, 24px);
+  border: 2px dashed var(--c-line, #2c2c2c);
+  border-left: 8px solid var(--c-muted, #a98d16);
+  background: var(--c-bg, #fffef5);
+}
+.cl-feedback.is-right { border-left-color: var(--c-ok, #4ecdc4); }
+.cl-feedback.is-wrong { border-left-color: var(--c-bad, #c92a2a); }
+
+/* 判定行：「答对了」（绿）/「答错了」（红） */
+.cl-feedback__verdict {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.cl-feedback.is-right .cl-feedback__verdict { color: var(--c-ok, #4ecdc4); }
+.cl-feedback.is-wrong .cl-feedback__verdict { color: var(--c-bad, #c92a2a); }
+.cl-feedback__why {
+  margin-top: var(--sp-2, 16px);
+  line-height: 1.8;
+}
+.cl-feedback__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2, 16px);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--sp-3, 24px);
+}
+/* 用 border-bottom 而非 text-decoration：中文字体下划线偏低 */
+.cl-feedback__link {
+  color: var(--c-ink, #2c2c2c);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px dashed currentColor;
+  padding-bottom: 2px;
+}
+.cl-feedback__link:hover { background: var(--c-accent, #ffd93d); }
+
+/* 极窄屏：两个选项竖排 */
+@media (max-width: 379px) {
+  .cl-quiz__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- ③ 结算：得分卡 ----------
+   便利贴样式：整张微歪、两角各贴一条胶带，边框与投影用主色红，
+   和全站「贴纸」语言一致。答完最后一题由 JS 切 hidden 显示。
+   容器用弹性布局 + 半个视口的高度，把卡片推到画面中部偏上，
+   不然结算一出来卡片贴着页头，视觉重心太靠上 */
+
+.cl-quiz-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56vh;
+}
+
+.cl-result-card {
+  position: relative;
+  width: 100%;
+  max-width: 40em;
+  padding: var(--sp-5, 48px) var(--sp-4, 32px);
+  background: var(--c-bg, #fffef5);
+  border: 1.5px dashed var(--c-line-soft, #c9c3b3);
+  border-radius: 2px;
+  box-shadow: 4px 5px 0 rgba(44, 44, 44, .14);
+  text-align: center;
+  transform: rotate(-.4deg);
+}
+
+/* 左上角回形针：两枚圆角描边，夹住卡片 */
+.cl-result-card::before,
+.cl-result-card::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  border: 2px solid var(--c-line-soft, #c9c3b3);
+  border-radius: 10px;
+  transform: rotate(9deg);
+}
+.cl-result-card::before { top: -14px; width: 18px; height: 46px; }
+.cl-result-card::after { top: -9px; left: 30px; width: 10px; height: 34px; border-radius: 8px; }
+
+/* 「得分卡」标签：字号放大 */
+.cl-result-card__label {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--c-primary, #ff6b6b);
+}
+
+.cl-result-card__score {
+  margin-top: var(--sp-3, 24px);
+  padding-bottom: 22px;
+  border-bottom: 1.5px dashed var(--c-line-soft, #c9c3b3);
+  line-height: 1;
+}
+
+.cl-result-card__num {
+  font-size: clamp(3rem, 10vw, 4rem);
+  font-weight: 800;
+  color: var(--c-ink, #2c2c2c);
+}
+.cl-result-card__num.is-low { color: var(--c-bad, #c92a2a); }
+
+.cl-result-card__total {
+  margin-left: 4px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--c-muted, #a98d16);
+}
+
+.cl-result-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2, 16px);
+  justify-content: center;
+  margin-top: var(--sp-4, 32px);
+}
+.cl-result-card__foot .cl-btn { box-shadow: 3px 3px 0 rgba(44, 44, 44, .14); }
+.cl-result-card__foot .cl-btn--primary { background: rgba(78, 205, 196, .2); color: var(--c-ink, #2c2c2c); }
+
+/* =========================================================
+   行动页 · 领养节（action.html）
+   ---------------------------------------------------------
+   三张阶段卡（绝育 → 领养 → 购买）+ 一句标语 + 两张并列卡片。
+   并列卡片复用 .cl-versus / .cl-note，本段只补三件新东西：
+   阶段卡、荧光笔标语、带高亮的清单。
+   ========================================================= */
+
+/* 三条路各占一列，列间距留给中间的箭头 */
+.cl-tri {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  margin: var(--sp-4, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-tri__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-2, 16px) var(--sp-2, 16px) 20px;
+  border: 3px dashed var(--c-line, #2c2c2c);
+  text-align: center;
+}
+
+/* 箭头骑在两卡中间的空隙上：left 取列间距的一半，再反向平移自身一半。
+   纯装饰，读屏不该念出「箭头」两个字 */
+.cl-tri__card + .cl-tri__card::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  transform: translate(-50%, -50%);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-ink, #2c2c2c);
+}
+
+/* 中间那张是这一节要人走的路：填像素黄、描边转实线、加硬投影，
+   和站内「选中」共用一套贴纸语言。其余两张只留虚线框，不填色 */
+.cl-tri__card.is-pick {
+  background: var(--c-accent, #ffd93d);
+  border-style: solid;
+  box-shadow: 4px 4px 0 var(--c-pixel-shadow, #ff6b6b);
+}
+
+.cl-tri__step {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.cl-tri__tag {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* 减量绿、增量红：只给短词上色，正文仍是墨黑，颜色不单独表意 */
+.cl-tri__tag.is-good {
+  color: var(--c-ok, #4ecdc4);
+}
+
+.cl-tri__tag.is-bad {
+  color: #c92a2a;
+}
+
+/* 标语：一句收口，字号够大才压得住上面三张卡 */
+.cl-slogan {
+  margin: var(--sp-4, 32px) 0 0;
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* 荧光笔只铺下半截：像有人拿笔划了一道，不是给整块垫底色。
+   inline 元素上的渐变会跟着文字走，换行也断得自然 */
+.cl-slogan span {
+  padding: 0 8px;
+  background: linear-gradient(
+    transparent 50%,
+    var(--c-accent, #ffd93d) 50%,
+    var(--c-accent, #ffd93d) 100%
+  );
+}
+
+/* 记号笔清单：去掉圆点，靠记号笔块分段。
+   .cl-note ul 已给 1.4em 左缩进，这里要连选择器一起压掉 */
+.cl-note ul.cl-marklist {
+  padding-left: 0;
+  list-style: none;
+}
+
+.cl-marklist li + li {
+  margin-top: 12px;
+}
+
+/* 记号笔：黄底墨字，字体加粗。红字在奶白底上只有 2.9:1，
+   黄底墨字才够读，所以高亮一律用底色块、文字留墨黑 */
+.cl-hl {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--c-accent, #ffd93d);
+  color: var(--c-ink, #2c2c2c);
+  font-weight: 800;
+  /* 窄屏换行时让每一段都带上左右内边距和圆角，像连划两笔，
+     否则断开的第二行会顶到字边 */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 浅蓝记号笔：给「要做的事」划重点，不带警告意味，用在找渠道和冬天两节。
+   底色浅，墨黑字在上面对比度仍在 13:1 以上 */
+.cl-hl--blue {
+  background: #cfe7ff;
+}
+
+/* 词与后面的说明之间留一点缝，不然两块字粘成一句 */
+.cl-marklist .cl-hl {
+  margin-right: 2px;
+}
+
+/* 两张卡的条目数不一样（4 对 5），grid 会把卡片拉到同高，
+   条目少的那张底下就空出一大截。这里把卡片改成纵向布局，
+   列表吃掉剩余高度、条目均分：高度不靠留白凑，行距本身就被撑开了 */
+.cl-versus--even .cl-note {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-versus--even .cl-note > ul {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  /* gap 是兜底：窄屏下两张卡各自成行、没有多余高度可分，
+     只靠 space-evenly 会挤成 0，这里保证每两条之间至少有 12px */
+  gap: 12px;
+}
+
+/* 均分交给 space-evenly，再叠 li 的 margin 会让间距忽大忽小 */
+.cl-versus--even .cl-note > ul > li + li {
+  margin-top: 0;
+}
+
+/* 窄屏：三张卡竖排，箭头跟着转方向 */
+@media (max-width: 639px) {
+  .cl-tri {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .cl-tri__card + .cl-tri__card::before {
+    content: "↓";
+    top: -16px;
+    left: 50%;
+  }
+}
+
+/* =========================================================
+   行动页 · 成本估算器（action.html）
+   ---------------------------------------------------------
+   结构：渠道开关（两枚 radio）→ 示例组合 → 勾选列表 → 合计。
+   勾选行由 js/modules/costs.js 按 js/data/costs.js 渲染，
+   所以这里的样式只认 data-* 挂出来的类，不依赖具体项目。
+
+   外形按「一台计算器」来收：外框实线 + 圆角 + 硬投影当机身，
+   底部合计做成液晶屏（米黄底、等宽数字、右对齐）。
+   ========================================================= */
+
+/* 标题和计算器之间交给 .cl-block > * + * 的 32px，这里不再单设间距 */
+
+.cl-cost {
+  padding: var(--sp-3, 24px);
+  border: 3px solid var(--c-line, #2c2c2c);
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 5px 5px 0 var(--c-pixel-shadow, #ff6b6b);
+}
+
+/* ---------- 渠道开关 ---------- */
+
+.cl-cost__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2, 16px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* legend 在 grid 里会被当成普通单元格，横跨两列才回到「小标题」的位置 */
+.cl-cost__legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin-bottom: var(--sp-1, 8px);
+  font-size: var(--fs-xs, 12px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--c-muted, #a98d16);
+}
+
+/* 选中态：填像素黄、边框转实线、加硬投影，和站内标签选中同一套语言。
+   用 :has 是因为要染整张卡片，光染文字看不出选了哪个 */
+.cl-cost__channel {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: var(--sp-2, 16px);
+  border: 2px dashed var(--c-line, #2c2c2c);
+  cursor: pointer;
+}
+
+.cl-cost__channel:has(input:checked) {
+  background: var(--c-accent, #ffd93d);
+  border-style: solid;
+  box-shadow: 3px 3px 0 var(--c-ink, #2c2c2c);
+}
+
+.cl-cost__channel input {
+  flex: none;
+  margin-top: 4px;
+  accent-color: var(--c-ink, #2c2c2c);
+}
+
+.cl-cost__channel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cl-cost__channel-name {
+  font-weight: 800;
+}
+
+.cl-cost__channel-hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* ---------- 示例组合 ---------- */
+
+.cl-cost__presets-wrap {
+  margin-top: var(--sp-3, 24px);
+}
+
+.cl-cost__presets-label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--c-muted, #a98d16);
+}
+
+.cl-cost__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1, 8px);
+  margin-top: var(--sp-1, 8px);
+}
+
+/* 比主按钮小一档：这是快捷方式，不是主要动作。
+   描边改实线、投影收到 2px，看上去像计算器上的一颗键 */
+.cl-cost__preset {
+  padding: 8px 14px;
+  border-style: solid;
+  box-shadow: 2px 2px 0 var(--c-pixel-shadow, #ff6b6b);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 勾选列表 ---------- */
+
+.cl-cost__list {
+  list-style: none;
+  margin: var(--sp-3, 24px) 0 0;
+  padding: 0;
+}
+
+.cl-cost__item {
+  padding-block: 12px;
+  border-top: 2px dashed var(--c-line, #2c2c2c);
+}
+
+/* 第一行不画上边框：上面是示例组合按钮，多一条线会把它们圈进列表里 */
+.cl-cost__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.cl-cost__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cl-cost__pick input[type="checkbox"] {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: var(--c-ink, #2c2c2c);
+}
+
+.cl-cost__name {
+  font-weight: 800;
+}
+
+/* 数量框推到行尾；窄屏自动换到下一行（flex-wrap 已开） */
+.cl-cost__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.cl-cost__qty input {
+  width: 3.6em;
+  padding: 3px 2px;
+  border: 2px solid var(--c-line, #2c2c2c);
+  border-radius: 2px;
+  background: var(--c-bg, #fffef5);
+  color: var(--c-ink, #2c2c2c);
+  font: inherit;
+  text-align: center;
+}
+
+/* 未勾选时数量框停用：转虚线、文字转橄榄，不用浏览器默认灰化 ——
+   默认灰化在奶白底上几乎看不见，会让人以为控件坏了 */
+.cl-cost__qty input:disabled {
+  border-style: dashed;
+  border-color: var(--c-muted, #a98d16);
+  color: var(--c-muted, #a98d16);
+  opacity: 1;
+}
+
+/* 第二行：单价 + 备注。左边缩进对齐到项目名，读起来像一条注释 */
+.cl-cost__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-2, 16px);
+  margin-top: 6px;
+  padding-left: calc(1.1em + 10px);
+  font-size: 0.8125rem;
+}
+
+.cl-cost__price {
+  font-weight: 800;
+}
+
+.cl-cost__note {
+  opacity: 0.72;
+}
+
+/* ---------- 合计：整块做成液晶屏 ---------- */
+
+/* 屏框：实线粗框 + 米黄液晶底 + 顶部一道内阴影，压出「凹进去」的观感。
+   标签和金额排同一行（标签左、钱右），说明单占一行——
+   这块只报一个数，没必要占掉三行高度 */
+.cl-cost__sum {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--sp-2, 16px);
+  row-gap: 2px;
+  margin-top: var(--sp-3, 24px);
+  padding: 8px 14px 10px;
+  border: 3px solid var(--c-line, #2c2c2c);
+  border-radius: 4px;
+  background: #fdf6c9;
+  box-shadow: inset 0 3px 0 rgba(44, 44, 44, 0.08);
+}
+
+/* 屏上的固定小标签：靠左，像笔记本屏上的印字 */
+.cl-cost__screen-tag {
+  grid-column: 1;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--c-muted, #a98d16);
+}
+
+/* 金额：等宽 + 等宽数字（tabular-nums），改勾选时位数变化不会左右抖。
+   右对齐是计算器的写法，眼睛贴着右下角看结果 */
+.cl-cost__total {
+  grid-column: 2;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.125rem, 3.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.cl-cost__count {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: right;
+  opacity: 0.72;
+}
+
+/* ---------- 内容页的无类名列表 ----------
+   base.css 清掉了 ul 的 padding，这里只给「没挂类名」的直接子列表补回圆点，
+   避免连 .cl-steps / .cl-check / .cl-terms 一起被染成圆点列表 */
+
+.cl-block > ul:not([class]) {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.cl-block > ul:not([class]) > li + li {
+  margin-top: var(--sp-1, 8px);
+}
+
+/* ---------- 窄屏：渠道卡竖排 ---------- */
+
+@media (max-width: 640px) {
+  .cl-cost__channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cl-cost {
+    padding: var(--sp-2, 16px);
+  }
+}
+
+/* ---------- 判断页 → 科普页 · 右侧中部返回箭头 ---------- */
+/* 有答题进度（localStorage 键 cl.myths.resume）时由页面脚本取消 hidden */
+.cl-return-arrow {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  z-index: 60;
+  display: block;
+  width: 168px;
+  height: 48px;
+  text-decoration: none;
+  transform: translateY(-50%) rotate(-1.5deg);
+  transition: transform .15s linear;
+}
+.cl-return-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(4px 4px 0 rgba(44, 44, 44, .16));
+}
+.cl-return-arrow .shape {
+  fill: rgba(78, 205, 196, .22);
+  stroke: var(--c-line, #2c2c2c);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linejoin: round;
+}
+.cl-return-arrow .word {
+  fill: var(--c-ink, #2c2c2c);
+  font-size: 13px;
+  font-weight: 800;
+}
+.cl-return-arrow:hover {
+  transform: translateY(-50%) rotate(0deg);
+}

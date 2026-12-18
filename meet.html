@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遇见它｜流浪动物救助科普</title>
+  <meta name="description" content="先看它有没有主人，再判断它是猫还是狗、处在什么状态，最后拿到一份今天就能照着做的清单。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+  <link rel="stylesheet" href="css/layout.css?v=20261224">
+  <link rel="stylesheet" href="css/components.css?v=20261225">
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl">
+    <img src="assets/img/doodles/puppy-31.png" style="top:130px;right:6%;width:230px;opacity:.32" alt="" aria-hidden="true">
+  </div>
+
+  <!-- 无障碍：键盘用户可直接跳过导航 -->
+  <a class="cl-skip" href="#main">跳到主要内容</a>
+
+  <!-- 页头：站点标识 + 主导航，7 个页面内容必须完全一致 -->
+  <header class="cl-header">
+    <div class="cl-header__inner">
+
+      <a class="cl-header__brand" href="home.html">
+        <span class="cl-header__mark" aria-hidden="true"></span>
+        <span class="cl-header__name">流浪动物救助科普</span>
+      </a>
+
+      <!-- 移动端菜单开关，由 js/nav.js?v=20261215k 控制展开收起 -->
+      <button class="cl-nav-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav">
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-visually-hidden">展开导航</span>
+      </button>
+
+      <nav class="cl-nav" id="site-nav" aria-label="主导航">
+        <ul class="cl-nav__list">
+          <li><a class="cl-nav__link" href="index.html">互动影游</a></li>
+          <li><a class="cl-nav__link" href="meet.html">遇见它</a></li>
+          <li><a class="cl-nav__link" href="injury.html">它受伤了吗</a></li>
+          <li><a class="cl-nav__link" href="source.html">源头管理</a></li>
+          <li><a class="cl-nav__link" href="myths.html">误区排雷</a></li>
+          <li><a class="cl-nav__link" href="action.html">行动与资源</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 主体：每个内容块用一个 section，带标题 -->
+  <main class="cl-main" id="main">
+
+    <!-- 本页内容：分诊台
+         四段常驻在页面上，靠 hidden 属性切换，不用 JS 新建 DOM。
+
+         状态字段（甲乙共用，勿改名）：
+           stage  : 's0' | 's1' | 's2' | 's3'
+           owner  : null（还没选）| 'yes'（明显有主）| 'no'（明显无主）| 'unsure'（拿不准）
+           animal : null | 'cat' | 'dog'
+           caseId : null（还没结论）| 下方 10 份清单之一
+
+         结构、id、class 由乙维护；section 内的文案与选项由甲填。
+         甲只改 cl-stage__body / cl-branch / cl-case 内部，不改外层、不加 style 属性。 -->
+    <section class="cl-section" aria-labelledby="page-title">
+      <h1 class="cl-page__title" id="page-title">遇见它</h1>
+    </section>
+
+    <!-- 四个板块并列常驻，随时可切换；不是循序解锁，用户可以直接跳到任何一段。
+         标签只写名称，不带 S0 / S1 序号。 -->
+    <div class="cl-tabs" role="group" aria-label="判断流程">
+      <button class="cl-tab is-active" id="tab-s0" type="button" data-target="s0"
+              aria-pressed="true" aria-controls="stage-s0">先观察</button>
+      <button class="cl-tab" id="tab-s1" type="button" data-target="s1"
+              aria-pressed="false" aria-controls="stage-s1">它有主人吗</button>
+      <button class="cl-tab" id="tab-s2" type="button" data-target="s2"
+              aria-pressed="false" aria-controls="stage-s2">是猫还是狗</button>
+      <button class="cl-tab" id="tab-s3" type="button" data-target="s3"
+              aria-pressed="false" aria-controls="stage-s3">三步清单</button>
+    </div>
+
+    <!-- ===== S0 先观察：10 米外看 30 秒 ===== -->
+    <section class="cl-stage" id="stage-s0" tabindex="-1" aria-labelledby="tab-s0">
+      <div class="cl-stage__body">
+        <h2 class="cl-stage__title">看到动物先观察</h2>
+        <p>在距离动物 10 米外的地方先安静地观察它 30 秒，不要打草惊蛇，然后回答四件事：</p>
+        <ul class="cl-checklist">
+          <li><label><input type="checkbox"> 它有没有受伤——跛行、出血、眼鼻分泌物</label></li>
+          <li><label><input type="checkbox"> 附近有没有它的同伴或母兽</label></li>
+          <li><label><input type="checkbox"> 它的身上有没有项圈、名牌或左耳剪角</label></li>
+          <li><label><input type="checkbox"> 它正在做什么——进食、躲藏、叫、闲逛</label></li>
+        </ul>
+        <p>先观察动物的情况，再决定做些什么。</p>
+        <p class="cl-stage__foot">
+          <button class="cl-btn cl-btn--primary" type="button" data-next="s1">观察好了，下一步 →</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== S1 它有没有主人：看 / 问 / 等 → 三档结论 =====
+         'yes' → caseId=owned → 跳 S3；'unsure' → caseId=unsure → 跳 S3；'no' → 进入 S2 -->
+    <section class="cl-stage" id="stage-s1" tabindex="-1" aria-labelledby="tab-s1" hidden>
+      <div class="cl-stage__body">
+        <h2 class="cl-stage__title">判断它是不是流浪动物</h2>
+        <p>不管猫还是狗，判断方法都是三步走——观察、询问、等等看。</p>
+        <p class="cl-step-box"><strong>看：</strong>有无项圈或狗牌 · 左耳是否剪角 · 体况胖瘦 · 是否与人亲近 · 是否固定蹲守一处</p>
+        <p class="cl-step-box"><strong>问：</strong>询问附近的投喂人 · 便利店 · 门卫物业 · 社区群 · 宠物医院</p>
+        <p class="cl-step-box"><strong>等：</strong>先不打扰它，等待 24 到 48 小时，看有没有人来找它。</p>
+        <div class="cl-keypoints">
+          <p class="cl-myth"><strong>必须纠正的误区：</strong>「<span class="hl">干净</span>」不等于有主，「<span class="hl">脏</span>」也不等于流浪——猫会自己清洁。</p>
+          <p class="cl-key"><strong>主判据：</strong>有无<span class="hl">项圈</span>、<span class="hl">亲人程度</span>、有无<span class="hl">固定活动点</span>。</p>
+        </div>
+        <p class="cl-gap cl-ask"><strong>你的结论是？</strong></p>
+        <p><button class="cl-btn" type="button" data-owner="yes">明显有主 · 先帮它找找主人</button></p>
+        <p><button class="cl-btn" type="button" data-owner="unsure">无法确定 · 别惊动它，再观察一两天</button></p>
+        <p><button class="cl-btn" type="button" data-owner="no">似乎无主 · 接着看它是猫还是狗</button></p>
+      </div>
+    </section>
+
+    <!-- ===== S2 是猫还是狗：先选物种，再选状态 ===== -->
+    <section class="cl-stage" id="stage-s2" tabindex="-1" aria-labelledby="tab-s2" hidden>
+      <div class="cl-stage__body">
+        <h2 class="cl-stage__title">是猫还是狗，看到的是哪种状态</h2>
+        <p>以下均为 S1 判定「似乎无主」或「无法确定」之后的情况。</p>
+        <p><strong>先选物种：</strong></p>
+        <p>
+          <button class="cl-btn cl-btn--primary" type="button" data-pick="cat">猫</button>
+          <button class="cl-btn" type="button" data-pick="dog">狗</button>
+        </p>
+        <p class="cl-stage__foot">
+          <button class="cl-btn" type="button" data-back="s1">← 返回 S1</button>
+        </p>
+      </div>
+
+      <div class="cl-branch" data-animal="cat" hidden>
+        <h3>猫：看到的是哪种状态</h3>
+        <button class="cl-case-option" type="button" data-case="kitten">
+          <strong>落单幼崽</strong>看到：幼猫、蓝膜未褪、落单叫不停<br>
+          做：先退远等 2–4 小时看母猫是否回来；再保温、代乳（绝不喂牛奶）、送医、找领养。<br>
+          不做：洗澡、硬灌、直接抱走。
+        </button>
+        <button class="cl-case-option" type="button" data-case="ear_tipped">
+          <strong>已绝育的社区猫</strong>看到：左耳剪角<br>
+          做：不抓捕，可投喂并记录；出现异常行为时上报。<br>
+          不做：反复抓捕。
+        </button>
+        <button class="cl-case-option" type="button" data-case="cat_injured">
+          <strong>伤病或异常</strong>看到：有伤、跛行、眼鼻分泌物、极瘦、流涎抽搐<br>
+          做：不徒手，用航空箱或诱捕笼，先电话联系医院。<br>
+          不做：徒手抓。
+        </button>
+        <button class="cl-case-option" type="button" data-case="cat_tnr">
+          <strong>需 TNR 的社区猫</strong>看到：健康成年、未剪耳<br>
+          做：了解长效方案——TNR＝抓捕·绝育·放归（首次出现，详见③）。<br>
+          不做：只投喂不管。
+        </button>
+      </div>
+
+      <div class="cl-branch" data-animal="dog" hidden>
+        <h3>狗：看到的是哪种状态</h3>
+        <button class="cl-case-option" type="button" data-case="rabies">
+          <strong>疑似狂犬 · 最高风险</strong>看到：流涎、抽搐、行为异常、白天乱咬、主动攻击<br>
+          做：远离、隔离人群、报告属地部门。<br>
+          不做：接触、驱赶、围观。
+        </button>
+        <button class="cl-case-option" type="button" data-case="dog_mother">
+          <strong>护崽期</strong>看到：带崽母犬<br>
+          做：保持距离，联系专业救助。<br>
+          不做：靠近幼崽。
+        </button>
+        <button class="cl-case-option" type="button" data-case="dog_injured">
+          <strong>伤病犬</strong>看到：受伤、被车撞、无法站立<br>
+          做：不徒手搬动，先联系机构。<br>
+          不做：直接抱起来。
+        </button>
+        <button class="cl-case-option" type="button" data-case="dog_shelter">
+          <strong>流浪犬</strong>看到：脏瘦、无主、单独或成群游荡<br>
+          做：联系属地犬只收容或留检、社区、物业——各地归口不同，先查清再打电话。<br>
+          不做：自行捕捉（尤其大型犬）；不给狗套用 TNR。
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== S3 立即三步清单：10 份，只显示 caseId 对应的那一份 ===== -->
+    <section class="cl-stage" id="stage-s3" tabindex="-1" aria-labelledby="tab-s3" hidden>
+
+      <!-- 空状态提示：十份清单都还藏着时给一句话，避免用户直接点「三步清单」看到一片空白。
+           有任意一份清单被打开后这句自动消失，由 CSS 的 :has() 判断，不需要甲的 JS 配合。
+           文案由甲定，可随时替换。 -->
+      <p class="cl-case-empty">还没选具体是哪一种情况。先到「它有主人吗」或「是猫还是狗」选一项，这里会给出对应的三步清单。</p>
+
+      <div class="cl-case" data-case="owned" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">明显有主 · 先帮它找找主人</h2>
+        <p>问周边住户：「您好，这只猫/狗是您家的吗？」；发布寻主时附上全身照和花色、体型、项圈等特征，加上发现时间地点。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>拍照记录：全身照 + 特征特写（花色、体型、项圈）</li>
+          <li>问周边：住户、门卫、便利店、社区群</li>
+          <li>在原处贴一张字条：发现位置、时间、你的联系方式</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul>
+          <li>等 24–48 小时，看是否有人来找</li>
+          <li>有人认领时先验特征（花色细节、年龄、绝育疤痕）再归还</li>
+        </ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不直接抱走</li>
+          <li>不把猫交给说得出「是我的」却说不出特征的人</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>社区群 / 物业 · 附近宠物医院</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s1">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="unsure" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">无法确定 · 不盲目行动也是正确的选择</h2>
+        <p>拿不准的时候，先拍照留痕、发社区群问一圈，再观察 1–2 天看它是否一直在原地、有没有人来找。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>拍照留痕：全身照 + 特征特写</li>
+          <li>记录时间地点，发社区群问一圈</li>
+          <li>退到远处继续观察</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>观察 1–2 天：它是否一直在原地？有没有人来找？</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不移动它</li>
+          <li>不在窝边堆食物</li>
+          <li>不强行带走</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>社区群 / 物业</li></ul>
+        <p><strong>注意：</strong>什么都不做，也是正确做法。</p>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s1">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="cat_tnr" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">需 TNR 的社区猫 · 了解长效方案</h2>
+        <p>TNR＝抓捕·绝育·放归。它有自己的活动点，长期照护比一次性投喂更有用。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>登记猫口：花色、活动点、是否剪耳</li>
+          <li>联系可租借诱捕笼的救助组织</li>
+          <li>预约绝育时间</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul>
+          <li>术前禁食 8–12 小时 → 诱捕送医（执业兽医）</li>
+          <li>术后隔离恢复 → 原址放归 → 持续照护</li>
+        </ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不徒手抓</li>
+          <li>不异地放归</li>
+          <li>不自行实施手术</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>宠物医院 · 本地救助组织</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="ear_tipped" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">已绝育的社区猫 · 它已经被好心人照顾着了</h2>
+        <p>左耳剪角＝已绝育的社区猫标记（TNR 放归时剪的，详见③术语图解）。它有固定活动点，就是它的家。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>把它登记进社区猫口表：花色、剪耳、活动点</li>
+          <li>可定点投喂，喂完清理</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>留意异常：流涎、抽搐、极瘦、伤口——出现就按伤病流程上报</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不抓捕</li>
+          <li>不送收容</li>
+          <li>不反复打扰</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>社区群 / 投喂人</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="kitten" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">落单幼崽 · 先确认它的妈妈不在身边</h2>
+        <p>母猫在，最好的救助就是别打扰。确认落单后再按下面的顺序处理。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>先退远 2–4 小时，看母猫（或母犬）是否回来</li>
+          <li>确认落单：保温——毛巾垫底，暖水袋隔毛巾放一侧</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul>
+          <li>代乳：宠物羊奶或代乳粉，每 2–4 小时一次</li>
+          <li>送医检查</li>
+          <li>联系领养，别自己硬撑</li>
+        </ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>绝不喂牛奶</li>
+          <li>不洗澡</li>
+          <li>不硬灌</li>
+          <li>不急着抱走</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>宠物医院 · 本地救助组织</li></ul>
+        <p><strong>注意：</strong>绝不喂牛奶——乳糖不耐受会导致腹泻、失温。</p>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="cat_injured" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">伤病猫 · 送医路径</h2>
+        <p>不徒手、不强抱，先电话联系医院说明伤情，再按伤情级别处理。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>不徒手：用航空箱或诱捕笼</li>
+          <li>先电话联系医院，说明伤情</li>
+          <li>按伤情判断级别并生成联络卡</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>送医后遵医嘱；术后隔离恢复（安静、温暖、防舔）</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不徒手抓</li>
+          <li>不强抱</li>
+          <li>不喂人用药</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>宠物医院 · 本地救助组织</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="rabies" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">疑似狂犬 · 情况危险，立即报告</h2>
+        <p>疑似狂犬行为一律按最高风险处理，本站不提供更多现场操作指引。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>立即远离，不接触、不驱赶</li>
+          <li>隔离人群，尤其儿童</li>
+          <li>报告属地部门：犬只管理 / 公安 / 物业社区</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>留意是否有人被咬伤；有则立即冲洗 15 分钟并就医</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不接触</li>
+          <li>不围观</li>
+          <li>不靠近拍照</li>
+          <li>不自行捕捉</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>110 · 属地犬只管理部门 · 疾控中心</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="dog_mother" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">护崽期母犬 · 千万别靠近</h2>
+        <p>护崽期母犬攻击性高，不要靠近幼崽，也不要在窝边投喂——会把母犬的警戒引到你身上。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>保持距离，不靠近幼崽</li>
+          <li>联系专业救助或属地机构</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>从远处观察母犬状态；幼崽处于车道等危险位置时，联系机构处理</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不抱幼崽</li>
+          <li>不在窝边投喂</li>
+          <li>不驱赶</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>属地机构 · 本地救助组织</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="dog_shelter" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">流浪犬 · 先查清归口再打电话</h2>
+        <p>各地犬只管理归口不同：收容所 / 留检所 / 农业农村部门 / 公安 / 物业社区。先查清本地归口，再电话联系。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>查清本地犬只管理归口：收容所 / 留检所 / 农业农村部门 / 物业社区</li>
+          <li>电话描述：犬只特征、位置、状态</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>跟进机构反馈；受伤则按伤病流程处理并请机构协助</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不自行捕捉，尤其大型犬</li>
+          <li>不给狗套用 TNR</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>属地犬只管理部门 · 物业 / 社区</li></ul>
+        <p><strong>注意：</strong>狗不套用 TNR 放归。为什么？看③「狗的另一条路」。</p>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+
+      <div class="cl-case" data-case="dog_injured" hidden>
+        <img class="dl-case-art" src="assets/img/doodles/puppy-23.png" alt="" aria-hidden="true">
+        <h2 class="cl-stage__title">伤病犬 · 送医路径</h2>
+        <p>不徒手搬动，先联系机构与医院说明位置与伤情；疑似狂犬行为按最高级处理。</p>
+        <p><strong>今天</strong></p>
+        <ul>
+          <li>不徒手搬动；疑似狂犬行为按最高级处理</li>
+          <li>先联系机构与医院，说明位置与伤情</li>
+          <li>按伤情判断级别并生成联络卡</li>
+        </ul>
+        <p><strong>三天内</strong></p>
+        <ul><li>由专业机构协助转运与治疗；如需看护，遵医嘱</li></ul>
+        <p><strong>不要做什么</strong></p>
+        <ul>
+          <li>不直接抱起</li>
+          <li>不徒手搬动</li>
+          <li>不靠近疑似狂犬犬只</li>
+        </ul>
+        <p><strong>联系方式</strong></p>
+        <ul><li>属地犬只管理部门 · 宠物医院 · 本地救助组织</li></ul>
+        <p class="cl-stage__foot"><button class="cl-btn" type="button" data-back="s2">← 重新判断</button></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：免责与信息时效，右下角小字，7 个页面内容必须完全一致 -->
+  <footer class="cl-footer">
+    <div class="cl-footer__inner">
+      <p class="cl-footer__line">本站内容用于科普与行动指引，不构成医疗诊断或法律意见。</p>
+      <p class="cl-footer__line">信息截至 2026 年 12月，机构联系方式请电话核实。</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js?v=20261215k"></script>
+  <script src="js/modules/tabs.js?v=20261215k"></script>
+  <script src="js/modules/assist.js?v=20261215k"></script>
+  <!-- 返回答题箭头：有答题进度（cl.myths.resume）时才显示，由下面的脚本控制 -->
+  <a class="cl-return-arrow" href="myths.html?resume=1" aria-label="返回答题" hidden>
+    <svg viewBox="0 0 152 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon class="shape" points="2,8 112,8 112,2 150,22 112,42 112,36 2,36"/>
+      <text class="word" x="14" y="28">返回答题</text>
+    </svg>
+  </a>
+  <script>
+  (function () {
+    var ret = document.querySelector('.cl-return-arrow');
+    if (!ret) return;
+    if (/[?&]from=quiz/.test(location.search)) ret.hidden = false;
+  })();
+  </script>
+</body>
+</html>

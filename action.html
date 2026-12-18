@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行动与资源｜流浪动物救助科普</title>
+  <meta name="description" content="领养前该知道的事、救助成本估算器、本地机构怎么找怎么问，以及冬天开车前那两下。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+<link rel="stylesheet" href="css/layout.css?v=20261224">
+<link rel="stylesheet" href="css/components.css?v=20261225">
+<style>
+  /* 仅本页主体重排：手绘涂鸦风，文字一律摆正；黄底只留给大标题 */
+  .act-main { padding-top: 8px; }
+  .act-intro { margin: 8px 0 44px; }
+  .act-intro .lead { color: var(--c-muted); margin: 0; font-size: 1rem; }
+
+  .act-sec { margin-top: 56px; }
+  .act-sec__head { margin-bottom: 22px; }
+  .act-sec__title {
+    display: inline-block; margin: 0; font-size: 1.625rem; padding: 0 4px 2px;
+    background: linear-gradient(transparent 64%, var(--c-mark-yellow) 64%);
+  }
+  .act-sec__sub { margin: 4px 0 0; color: var(--c-muted); font-size: .92rem; }
+
+  .act-jumps { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .act-jumps a {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px;
+    border: 2px dashed var(--c-line-soft); background: var(--c-bg);
+    color: var(--c-ink); text-decoration: none; font-size: .9rem; font-weight: 700;
+    box-shadow: 3px 3px 0 var(--c-line-soft);
+  }
+  .act-jumps a:hover { border-color: var(--c-ok); box-shadow: 3px 3px 0 var(--c-ok); }
+  .act-jumps a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c-pin); }
+
+  /* ① 三路径：领养卡始终带「最优解」徽章，点另外两张只临时查看，不改最优解 */
+  .act-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .act-path {
+    position: relative; border: 2px dashed var(--c-line); background: var(--c-bg);
+    padding: 26px 18px 18px; text-align: center; box-shadow: 4px 4px 0 var(--c-shadow-soft);
+    font: inherit; color: inherit; cursor: pointer; width: 100%;
+  }
+  .act-path::before {
+    content: ""; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    width: 64px; height: 20px; background: var(--c-tape); border: 1px solid rgba(0,0,0,.08);
+  }
+  .act-path__name { font-size: 1.5rem; font-weight: 800; }
+  .act-path__tag { display: inline-block; margin-top: 8px; font-size: .8rem; color: var(--c-muted);
+    border-bottom: 2px solid var(--c-line-soft); }
+  .act-path.is-pick { border: 2px solid var(--c-ok); box-shadow: 4px 4px 0 var(--c-ok); }
+  .act-path.is-pick::before { background: var(--c-mark-teal); }
+  .act-path.is-pick .act-path__name { color: var(--c-ok); }
+  .act-path.is-pick::after {
+    content: "最优解"; position: absolute; top: -14px; right: -10px;
+    background: var(--c-primary); color: var(--c-on-primary); font-size: .72rem;
+    font-weight: 800; padding: 3px 9px; box-shadow: 2px 2px 0 var(--c-line);
+  }
+  .act-path.is-viewed { border-style: solid; border-color: var(--c-muted); background: var(--c-accent-soft); }
+  .act-path:focus-visible { outline: 2px dashed var(--c-primary); outline-offset: 3px; }
+  .act-path:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-shadow-soft); }
+  .act-path.is-pick:hover { box-shadow: 6px 6px 0 var(--c-ok); }
+  @keyframes actPickFlash {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.05); }
+    70% { transform: scale(.98); }
+    100% { transform: scale(1); }
+  }
+  @keyframes actBadgePop {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.18); }
+  }
+  .act-path.is-pick.flash { animation: actPickFlash .42s ease; }
+  .act-path.is-pick.flash::after { animation: actBadgePop .42s ease; }
+  .act-path-note {
+    margin: 18px 0 0; text-align: center; color: var(--c-muted);
+    font-weight: 700; line-height: 1.6; min-height: 1.6em;
+  }
+
+  /* 标语：去掉印章框，改成红色波浪下划线 */
+  .act-slogan { text-align: center; margin: 34px 0; }
+  .act-slogan span {
+    display: inline-block; font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 800;
+    padding: 0 6px; color: var(--c-ink);
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--c-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+  }
+
+  /* ② 对比双栏：关键词划线动画，无「记下」戳 */
+  .act-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .act-cmp {
+    border: 2px dashed var(--c-line); border-left: 8px solid var(--note-color, var(--c-muted));
+    background: var(--c-bg); padding: 20px 22px; box-shadow: 4px 4px 0 var(--c-shadow-soft);
+  }
+  .act-cmp.is-warn { --note-color: var(--c-primary); }
+  .act-cmp.is-good { --note-color: var(--c-ok); }
+  .act-cmp h3 { margin: 0 0 12px; font-size: 1.08rem; }
+  .act-cmp ul { list-style: none; margin: 0; padding: 0; }
+  .act-cmp li { position: relative; border-bottom: 1px dashed var(--c-line-soft); }
+  .act-cmp li:last-child { border-bottom: 0; }
+  .act-cmp li::before { position: absolute; left: 0; top: 8px; font-weight: 800; z-index: 1; }
+  .act-cmp.is-warn li::before { content: "×"; color: var(--c-bad); }
+  .act-cmp.is-good li::before { content: "✓"; color: var(--c-ok); }
+  .act-line {
+    display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+    background: none; border: 0; padding: 8px 12px 8px 26px; line-height: 1.6;
+    cursor: pointer; transition: transform .18s ease, background-color .18s ease;
+  }
+  .act-line:hover { transform: translateX(4px); background: var(--c-mark-red-wash); }
+  .act-line:focus-visible { outline: 2px dashed var(--c-primary); outline-offset: -2px; }
+  .act-cmp li::before { transition: transform .18s ease; }
+  .act-cmp li:hover::before { transform: scale(1.3); }
+  .act-line.is-key { background: var(--c-mark-red-wash); }
+  .act-key {
+    font-style: normal; font-weight: 800;
+    background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px;
+    transition: background-size .25s ease;
+  }
+  .act-line.is-key .act-key { background-size: 100% 2px; }
+  .act-cmp.is-warn .act-key { color: var(--c-bad); }
+
+  /* ③ 找谁帮忙：点标题签展开「照着问」话术便签，不再是打卡标记 */
+  .act-contacts { list-style: none; margin: 0; padding: 0; }
+  .act-contact {
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 22px;
+    align-items: start; padding: 16px 0; border-top: 2px dashed var(--c-line-soft);
+  }
+  .act-contact:last-child { border-bottom: 2px dashed var(--c-line-soft); }
+  .act-contact__tag {
+    display: inline-flex; align-items: center; gap: 10px; justify-self: start;
+    padding: 7px 12px; border: 2px solid var(--c-line); background: var(--c-soft-gold);
+    font: inherit; font-weight: 800; font-size: .98rem; color: inherit;
+    box-shadow: 3px 3px 0 var(--c-line-soft); cursor: pointer; text-align: left;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .act-contact:nth-child(2) .act-contact__tag { background: var(--c-soft-teal); }
+  .act-contact:nth-child(3) .act-contact__tag { background: var(--c-soft-pink); }
+  .act-contact:nth-child(4) .act-contact__tag { background: var(--c-soft-yellow); }
+  .act-contact__tag:focus-visible { outline: 2px dashed var(--c-primary); outline-offset: 2px; }
+  .act-contact__tag:hover { transform: translateX(4px); box-shadow: 5px 5px 0 var(--c-ink); }
+  .act-contact__tag[aria-expanded="true"] { border-color: var(--c-primary); box-shadow: 4px 4px 0 var(--c-primary); }
+  .act-contact__arrow {
+    display: inline-block; font-weight: 800; font-size: 1.05em; line-height: 1;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .act-contact__tag[aria-expanded="true"] .act-contact__arrow { transform: rotate(45deg); }
+  .act-contact__text { margin: 2px 0 0; line-height: 1.7; }
+  .act-script {
+    grid-column: 2; max-height: 0; margin: 0; padding: 0 16px; opacity: 0; overflow: hidden;
+    border: 2px dashed transparent; border-left: 6px solid var(--c-ok);
+    transition: max-height .32s ease, opacity .26s ease, margin .26s ease,
+                padding .26s ease, border-color .26s ease, box-shadow .26s ease;
+  }
+  .act-script.is-open {
+    max-height: 220px; opacity: 1; margin: 8px 0 2px; padding: 12px 16px;
+    border-color: var(--c-line); border-left-color: var(--c-ok);
+    background: var(--c-mark-red-wash); box-shadow: 3px 3px 0 var(--c-shadow-soft);
+  }
+  .act-script b { display: block; font-size: .78rem; letter-spacing: .12em; color: var(--c-muted); margin-bottom: 4px; }
+  .act-script p { margin: 0; line-height: 1.7; }
+  .act-script b, .act-script p {
+    transform: translateY(-5px); opacity: 0;
+    transition: transform .3s ease .07s, opacity .3s ease .07s;
+  }
+  .act-script.is-open b, .act-script.is-open p { transform: none; opacity: 1; }
+
+  /* ④ 冬天行车：去蓝底，墨色对勾，整条可勾 + 进度 + 清空 */
+  .act-check {
+    border: 2px dashed var(--c-line); background: #fffefa;
+    padding: 16px 26px 20px; box-shadow: 4px 4px 0 var(--c-shadow-soft);
+  }
+  .act-check__meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: .9rem; }
+  .act-check__meta b { font-size: 1.1rem; }
+  .act-check__track { flex: 1; min-width: 90px; height: 8px; border: 2px solid var(--c-line); background: var(--c-bg); }
+  .act-check__track i { display: block; height: 100%; width: 0; background: var(--c-ok); transition: width .2s ease; }
+  .act-check__reset {
+    font: inherit; font-size: .82rem; font-weight: 700; padding: 3px 10px;
+    border: 2px dashed var(--c-line-soft); background: var(--c-bg); color: var(--c-ink); cursor: pointer;
+  }
+  .act-check__reset:hover { border-color: var(--c-ink); }
+  .act-check__list { list-style: none; margin: 0; padding: 0; }
+  .act-check__list li {
+    position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px;
+    align-items: start; padding: 14px 4px; border-bottom: 1px dashed var(--c-line-soft); cursor: pointer;
+  }
+  .act-check__list li:last-child { border-bottom: 0; }
+  .act-check__list li:hover { background: var(--c-mark-red-wash); }
+  .act-check__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .act-check__box {
+    width: 18px; height: 18px; margin-top: 4px; position: relative;
+    border: 2px solid var(--c-line); background: var(--c-bg);
+    box-shadow: 2px 2px 0 var(--c-pin); cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease;
+  }
+  .act-check__input:checked + .act-check__box { transform: scale(1.08); }
+  .act-check__input:checked + .act-check__box { background: var(--c-ink); }
+  .act-check__input:checked + .act-check__box::after {
+    content: "✓"; position: absolute; inset: 0; color: var(--c-bg);
+    font-weight: 800; font-size: 15px; line-height: 14px; text-align: center;
+  }
+  .act-check__input:focus-visible + .act-check__box { outline: 2px dashed var(--c-primary); outline-offset: 2px; }
+  .act-check__list h3 { grid-column: 2; margin: 0 0 2px; font-size: 1.02rem; }
+  .act-check__list p { grid-column: 2; margin: 0; line-height: 1.65; }
+  .act-hl { font-style: normal; font-weight: 800; border-bottom: 2px solid var(--c-ok); padding-bottom: 1px; }
+
+  @media (max-width: 640px) {
+    .act-contact { grid-template-columns: 1fr; gap: 6px; }
+    .act-script { grid-column: 1; }
+    .act-jumps a { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl">
+    <img src="assets/img/doodles/puppy-33.png" style="bottom:78px;right:5%;width:120px;opacity:.20" alt="" aria-hidden="true">
+    <img src="assets/img/doodles/paw-trail.png" style="bottom:160px;right:12%;width:58px;opacity:.30" alt="" aria-hidden="true">
+  </div>
+
+  <a class="cl-skip" href="#main">跳到主要内容</a>
+
+  <header class="cl-header">
+    <div class="cl-header__inner">
+      <a class="cl-header__brand" href="home.html">
+        <span class="cl-header__mark" aria-hidden="true"></span>
+        <span class="cl-header__name">流浪动物救助科普</span>
+      </a>
+      <button class="cl-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-visually-hidden">展开导航</span>
+      </button>
+      <nav class="cl-nav" id="site-nav" aria-label="主导航">
+        <ul class="cl-nav__list">
+          <li><a class="cl-nav__link" href="index.html">互动影游</a></li>
+          <li><a class="cl-nav__link" href="meet.html">遇见它</a></li>
+          <li><a class="cl-nav__link" href="injury.html">它受伤了吗</a></li>
+          <li><a class="cl-nav__link" href="source.html">源头管理</a></li>
+          <li><a class="cl-nav__link" href="myths.html">误区排雷</a></li>
+          <li><a class="cl-nav__link" href="action.html">行动与资源</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cl-main act-main" id="main">
+
+    <section class="act-intro" aria-labelledby="page-title">
+      <h1 class="cl-page__title" id="page-title">行动与资源</h1>
+      <p class="lead">了解了流浪动物救助相关的诸多知识，那么我们该如何落实到行动中呢？</p>
+      <nav class="act-jumps" aria-label="板块快速跳转">
+        <a href="#adopt">领养优先</a>
+        <a href="#cost">成本估算</a>
+        <a href="#orgs">找谁帮忙</a>
+        <a href="#winter">冬日上车检查</a>
+      </nav>
+    </section>
+
+    <section class="act-sec" id="adopt" aria-labelledby="a1">
+      <div class="act-sec__head">
+        <h2 class="act-sec__title" id="a1">领养优先</h2>
+        <p class="act-sec__sub">为什么说领养更能缓解当下的苦难，是救助流浪动物的最优解？对比另外三条路径，答案一目了然。</p>
+      </div>
+
+      <div class="act-paths">
+        <button class="act-path" type="button" data-path="jue">
+          <div class="act-path__name">绝育</div><span class="act-path__tag">减增量</span></button>
+        <button class="act-path is-pick" type="button" data-path="ling">
+          <div class="act-path__name">领养</div><span class="act-path__tag">减存量</span></button>
+        <button class="act-path" type="button" data-path="gou">
+          <div class="act-path__name">购买</div><span class="act-path__tag">增需求</span></button>
+      </div>
+      <p class="act-path-note" id="path-note" aria-live="polite">领养：直接给流浪动物一个家——这是最直接有效的救助方式。</p>
+
+      <p class="act-slogan"><span>让领养代替购买</span></p>
+
+      <div class="act-compare">
+        <div class="act-cmp is-warn">
+          <h3>免费领养的四种套路</h3>
+          <ul>
+            <li><button class="act-line" type="button" aria-pressed="false">指定店买高价粮，<em class="act-key">买粮钱比买猫贵</em>。</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false">只给猫不给绝育，<em class="act-key">生一窝再卖</em>。</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false">来源说不清，多半是繁殖场的<em class="act-key">弱猫病猫</em>。</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false">异地<em class="act-key">活体快递</em>，路上几天不吃不喝。</button></li>
+          </ul>
+        </div>
+        <div class="act-cmp is-good">
+          <h3>领养需谨慎</h3>
+          <ul>
+            <li><button class="act-line" type="button" aria-pressed="false"><em class="act-key">审核与考虑期</em>机构筛选主人</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false"><em class="act-key">回访</em>领养后机构跟进宠物状态</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false"><em class="act-key">封窗</em>防止高空坠猫</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false"><em class="act-key">绝育约定</em>不先绝育，TNR 白做</button></li>
+            <li><button class="act-line" type="button" aria-pressed="false"><em class="act-key">退养条款</em>养不了不要随意丢弃</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="act-sec" id="cost" aria-labelledby="a2">
+      <div class="act-sec__head">
+        <h2 class="act-sec__title" id="a2">救助成本估算器</h2>
+        <p class="act-sec__sub">救助一只流浪猫究竟需要多少钱？用我们的计算器算一算吧！</p>
+      </div>
+
+      <div class="cl-cost">
+        <fieldset class="cl-cost__channels">
+          <legend class="cl-cost__legend">按哪种价格算</legend>
+          <label class="cl-cost__channel">
+            <input type="radio" name="cost-channel" value="public" checked>
+            <span class="cl-cost__channel-body">
+              <span class="cl-cost__channel-name">公益渠道</span>
+              <span class="cl-cost__channel-hint">动物保护组织合作的医院，流浪猫绝育按公益价</span>
+            </span>
+          </label>
+          <label class="cl-cost__channel">
+            <input type="radio" name="cost-channel" value="clinic">
+            <span class="cl-cost__channel-body">
+              <span class="cl-cost__channel-name">普通宠物医院</span>
+              <span class="cl-cost__channel-hint">就近就医、夜间急诊，按门市价</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="cl-cost__presets-wrap">
+          <p class="cl-cost__presets-label">常见情形：</p>
+          <div class="cl-cost__presets" id="cost-presets"></div>
+        </div>
+
+        <ul class="cl-cost__list" id="cost-list"></ul>
+
+        <div class="cl-cost__sum">
+          <p class="cl-cost__screen-tag">合计</p>
+          <p class="cl-cost__total" id="cost-total" aria-live="polite">还没勾选项目</p>
+          <p class="cl-cost__count" id="cost-count">勾一项就出数，多勾几项看总量</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="act-sec" id="orgs" aria-labelledby="a3">
+      <div class="act-sec__head">
+        <h2 class="act-sec__title" id="a3">找谁帮忙</h2>
+        <p class="act-sec__sub">下面是一些咨询渠道和提问方向供大家参考，具体的联系方式请根据所在地自行查找。点标题签展开「照着问」的话术。</p>
+      </div>
+
+      <ul class="act-contacts">
+        <li class="act-contact">
+          <button class="act-contact__tag" type="button" aria-expanded="false">本地动物保护协会<span class="act-contact__arrow">＋</span></button>
+          <p class="act-contact__text">搜「<em class="act-key">城市名 + 小动物保护协会</em>」，看公众号最近的推送。</p>
+          <div class="act-script"><b>照着问</b><p>你好，请问最近有流浪猫可以领养吗？想了解一下审核和回访是怎么安排的。</p></div>
+        </li>
+        <li class="act-contact">
+          <button class="act-contact__tag" type="button" aria-expanded="false">能做流浪猫绝育的医院<span class="act-contact__arrow">＋</span></button>
+          <p class="act-contact__text">打电话直接问「<em class="act-key">接不接流浪猫 TNR</em>，公猫母猫各多少只，一个月有几个免费名额」。</p>
+          <div class="act-script"><b>照着问</b><p>你好，请问这里可不可以给流浪猫做 TNR？公猫母猫分别可以做多少只？有免费名额吗？</p></div>
+        </li>
+        <li class="act-contact">
+          <button class="act-contact__tag" type="button" aria-expanded="false">街道与社区<span class="act-contact__arrow">＋</span></button>
+          <p class="act-contact__text">涉及犬只登记、<em class="act-key">公共区域投喂争议</em>时找街道。</p>
+          <div class="act-script"><b>照着问</b><p>你好，我对小区公共区域的流浪动物投喂有争议，想咨询该找哪边处理？犬只登记也想一并问问。</p></div>
+        </li>
+        <li class="act-contact">
+          <button class="act-contact__tag" type="button" aria-expanded="false">高校动保社团<span class="act-contact__arrow">＋</span></button>
+          <p class="act-contact__text">校园里的流浪猫多半有社团在管，<em class="act-key">有经验也有渠道</em>。</p>
+          <div class="act-script"><b>照着问</b><p>你好，校园里的流浪猫是你们在照顾吗？我想了解一下怎么帮忙，或者怎么领养。</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="act-sec" id="winter" aria-labelledby="a4">
+      <div class="act-sec__head">
+        <h2 class="act-sec__title" id="a4">冬天，上车请注意</h2>
+        <p class="act-sec__sub">寒冷的冬天，许多流浪动物喜欢趴在汽车底下取暖，发动前多花十秒检查，可能就救了一条命。</p>
+      </div>
+
+      <div class="act-check">
+        <div class="act-check__meta">
+          <span>已做到 <b id="winter-done">0</b> / 6</span>
+          <span class="act-check__track"><i id="winter-fill"></i></span>
+          <button class="act-check__reset" type="button" id="winter-reset">清空重来</button>
+        </div>
+        <ul class="act-check__list" id="winter-list">
+          <li>
+            <input class="act-check__input" id="w1" type="checkbox" aria-labelledby="w1t">
+            <label class="act-check__box" for="w1"></label>
+            <h3 id="w1t">敲两下引擎盖，等三秒</h3>
+            <p><em class="act-hl">猫被惊动会往外跑</em>。</p>
+          </li>
+          <li>
+            <input class="act-check__input" id="w2" type="checkbox" aria-labelledby="w2t">
+            <label class="act-check__box" for="w2"></label>
+            <h3 id="w2t">绕车走一圈</h3>
+            <p>看四个轮胎前后和轮拱内侧，<em class="act-hl">猫喜欢贴着轮胎睡</em>。</p>
+          </li>
+          <li>
+            <input class="act-check__input" id="w3" type="checkbox" aria-labelledby="w3t">
+            <label class="act-check__box" for="w3"></label>
+            <h3 id="w3t">发动后有异味异响，立刻熄火</h3>
+            <p>焦糊味、金属摩擦声、异常的闷响，都<em class="act-hl">说明舱里有东西</em>。</p>
+          </li>
+          <li>
+            <input class="act-check__input" id="w4" type="checkbox" aria-labelledby="w4t">
+            <label class="act-check__box" for="w4"></label>
+            <h3 id="w4t">防冻液别漏在地上</h3>
+            <p>乙二醇是甜的，猫会舔。五毫升左右就能让一只猫<em class="act-hl">肾衰致死</em>。</p>
+          </li>
+          <li>
+            <input class="act-check__input" id="w5" type="checkbox" aria-labelledby="w5t">
+            <label class="act-check__box" for="w5"></label>
+            <h3 id="w5t">不在车库和车底投喂</h3>
+            <p>冬天车底暖和，<em class="act-hl">猫习惯了就天天往车底下钻</em>。</p>
+          </li>
+          <li>
+            <input class="act-check__input" id="w6" type="checkbox" aria-labelledby="w6t">
+            <label class="act-check__box" for="w6"></label>
+            <h3 id="w6t">猫窝别放排气管旁边</h3>
+            <p>排气余温招猫，<em class="act-hl">车启动来不及跑</em>。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cl-footer">
+    <div class="cl-footer__inner">
+      <p class="cl-footer__line">本站内容用于科普与行动指引，不构成医疗诊断或法律意见。</p>
+      <p class="cl-footer__line">信息截至 2026 年 12月，机构联系方式请电话核实。</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/data/costs.js"></script>
+  <script src="js/modules/costs.js"></script>
+  <script>
+  (function () {
+    var cards = document.querySelectorAll('.act-path[data-path]');
+    var note = document.getElementById('path-note');
+    var words = {
+      jue: '绝育：减少新的流浪动物出生，但已经流浪的猫狗还在受苦。',
+      ling: '领养：直接给流浪动物一个家——这是最直接有效的救助方式。',
+      gou: '购买：需求增加，繁殖和流浪的动物只会更多。没有买卖，就没有伤害'
+    };
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        if (c.classList.contains('is-pick')) {
+          // 领养卡是最优解：点它恢复原说明并弹一下，不降级成"临时查看"
+          cards.forEach(function (x) { if (x !== c) x.classList.remove('is-viewed'); });
+          c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+          note.textContent = words.ling;
+          return;
+        }
+        cards.forEach(function (x) { x.classList.remove('is-viewed'); });
+        c.classList.add('is-viewed');
+        note.textContent = words[c.dataset.path];
+      });
+    });
+
+    document.querySelectorAll('.act-line').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.classList.toggle('is-key');
+        b.setAttribute('aria-pressed', String(on));
+      });
+    });
+
+    document.querySelectorAll('.act-contact__tag').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var panel = b.closest('.act-contact').querySelector('.act-script');
+        var open = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', String(!open));
+        panel.classList.toggle('is-open', !open);
+      });
+    });
+
+    var boxes = document.querySelectorAll('.act-check__input');
+    var done = document.getElementById('winter-done');
+    var fill = document.getElementById('winter-fill');
+    function paint() {
+      var n = 0;
+      boxes.forEach(function (b) {
+        if (b.checked) n++;
+      });
+      done.textContent = n;
+      fill.style.width = (n / boxes.length * 100) + '%';
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', paint); });
+    document.getElementById('winter-list').addEventListener('click', function (e) {
+      if (e.target.closest('label')) return;
+      var li = e.target.closest('li');
+      if (!li) return;
+      var b = li.querySelector('.act-check__input');
+      b.checked = !b.checked;
+      paint();
+    });
+    document.getElementById('winter-reset').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      paint();
+    });
+  })();
+  </script>
+</body>
+</html>

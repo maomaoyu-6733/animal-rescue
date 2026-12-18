@@ -1,0 +1,259 @@
+/* 栅格、容器、页头页脚布局 —— 由乙维护
+ *
+ * 本文件只写布局，不写颜色、字号、阴影。
+ * 依赖 base.css 提供以下变量（命名由本文件确定，取值由甲填）：
+ *   --w-page      页面最大宽度（建议 1080px）
+ *   --sp-1 … --sp-6   间距阶梯（8 / 16 / 24 / 32 / 48 / 64）
+ *   --c-bg        页面底色
+ *   --c-line      分隔线与边框颜色
+ *   --c-ink       主文字色
+ *   --c-muted     次要文字色
+ *   --c-primary   主色（按钮、链接）
+ *
+ * 注意：本文件里的 var(--x, 兜底值) 只是过渡。base.css 写出同名变量后，
+ * 兜底值自动失效，这里一个字都不用改。
+ */
+
+/* ---------- 页面骨架：整页撑满一屏，页脚贴底 ---------- */
+/* 临时重置，等 base.css 写入统一的重置规则后可删掉这两条 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+/* ---------- 基础容器 ---------- */
+.cl-container,
+.cl-header__inner,
+.cl-footer__inner {
+  width: 100%;
+  max-width: var(--w-page, 1080px);
+  margin-inline: auto;
+  padding-inline: var(--sp-3, 24px);
+}
+
+/* 只在视觉上隐藏，读屏软件仍可读到 */
+.cl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 键盘聚焦时出现的跳转链接 */
+.cl-skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--sp-2, 16px) var(--sp-3, 24px);
+  background: var(--c-bg, #FBFAF8);
+  color: var(--c-ink, #1F2328);
+  transform: translateY(-120%);
+  z-index: 100;
+}
+
+.cl-skip:focus {
+  transform: translateY(0);
+}
+
+/* ---------- 页头 ---------- */
+/* 虚线边框与 base.css 的涂鸦风一致：两边写同一个值，谁后加载都不打架 */
+.cl-header {
+  border-bottom: 2px dashed var(--c-line, #2c2c2c);
+}
+
+.cl-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3, 24px);
+  min-height: 64px;
+}
+
+.cl-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2, 16px);
+  color: var(--c-ink, #1F2328);
+  text-decoration: none;
+}
+
+/* 站点标识的尺寸与着色属于组件，规则见 components.css 的 .cl-header__mark */
+
+.cl-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-nav__link {
+  color: var(--c-ink, #1F2328);
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 3px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.cl-nav__link:hover {
+  background: rgba(240, 204, 100, .55);
+  transform: rotate(-2deg) translateY(-3px);
+  box-shadow: 2px 4px 0 rgba(44, 44, 44, .28);
+}
+
+.cl-nav__link.is-current {
+  background: rgba(240, 204, 100, .55);
+  transform: rotate(-1.5deg);
+  box-shadow: 2px 4px 0 rgba(44, 44, 44, .28);
+}
+
+/* 移动端菜单按钮：桌面端不显示 */
+.cl-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--c-line, #E4E1DA);
+  background: transparent;
+  cursor: pointer;
+}
+
+.cl-nav-toggle__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--c-ink, #1F2328);
+}
+
+/* ---------- 主体 ---------- */
+.cl-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--w-page, 1080px);
+  margin-inline: auto;
+  padding-inline: var(--sp-3, 24px);
+  padding-block: var(--sp-5, 48px);
+}
+
+/* 首屏居中版式（index.html 专用）：标题落在视口正中 */
+.cl-main--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 标题与按钮作为整组垂直居中 */
+.cl-main--center .cl-hero {
+  position: relative;
+  max-width: 100%;
+  /* flex 子项默认 min-width:auto，长标题会把容器撑宽、导致整页横向滚动。
+     置 0 才允许它真正收缩到容器宽度 */
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* 每个内容块之间的基础间距，具体留白由 components.css 调整 */
+.cl-section {
+  margin-bottom: var(--sp-5, 48px);
+}
+
+.cl-section:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 页脚 ---------- */
+/* 页脚只承载两行免责小字，整体压薄：
+   margin 32→16、上下留白 24→8、行间 8→4，合计从约 127px 降到约 73px */
+.cl-footer {
+  margin-top: var(--sp-2, 16px);
+  border-top: 2px dashed var(--c-line, #2c2c2c);
+}
+
+/* 页脚内容靠右下，作为全站的免责与时效注记 */
+.cl-footer__inner {
+  padding-block: var(--sp-1, 8px);
+  text-align: right;
+}
+
+.cl-footer__line {
+  margin: 0;
+}
+
+/* 两行贴成一小组，不再各占一行高度 */
+.cl-footer__line + .cl-footer__line {
+  margin-top: 4px;
+}
+
+/* ---------- 手绘简笔画装饰层（全站 8 页共用，2026-12-18 落地） ----------
+   每页正文底层铺一层零散的手绘简笔画：不接收鼠标事件、不挡正文（aria-hidden）。
+   单张图案的位置 / 大小 / 角度写在各页 img 的行内 style 里（见 SKILL.md 的明确豁免），
+   这里只放全站共用的层规则，以及按页的少量微调。 */
+body { position: relative; }
+
+/* 装饰层容器：铺满整页，位于内容之下（位置由行内 style 逐张给定） */
+.dl { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+/* 单张图案：绝对定位，不接收鼠标事件 */
+.dl img { position: absolute; display: block; pointer-events: none; }
+
+/* 内容层抬到装饰层之上：页头 / 主体 / 页脚 / 影游顶栏与占位块 */
+.cl-header, .cl-main, .cl-footer, .cl-game-top, .cl-game { position: relative; z-index: 1; }
+
+/* 源头管理：右下角手绘双猫行走线稿（透明 PNG，已去白底和底线） */
+.dl .walkcat { right: 4%; bottom: 36px; width: 400px; opacity: .55; }
+
+/* 遇见它：三步清单每张卡片内的「小狗背影 + 爪印」，随卡片显隐 */
+.cl-case { position: relative; }
+.dl-case-art { position: absolute; right: 11%; bottom: 13%; width: 150px; opacity: .18; pointer-events: none; }
+
+/* 误区排雷：装饰层让开顶部导航（top:72px）与底部来源标注栏（bottom:60px）；
+   开屏显示，进入答题后脚本把整层 opacity 置 0 */
+.dl--myths { top: 72px; bottom: 60px; }
+
+/* 误区排雷答题区：题目下方的小猫狗插画，作答后由脚本接到答案框下方 */
+#dlQuizArt { display: block; width: 250px; max-width: 74%; margin: 22px auto 6px;
+  opacity: .30; pointer-events: none; position: relative; z-index: 2; }
+
+/* ---------- 断点：小于 960px 收起导航 ---------- */
+@media (max-width: 959px) {
+  .cl-nav-toggle {
+    display: flex;
+  }
+
+  .cl-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .cl-nav.is-open {
+    display: block;
+  }
+
+  /* 菜单展开时纵向排列，避免横向溢出 */
+  .cl-nav.is-open .cl-nav__list {
+    flex-direction: column;
+    gap: var(--sp-2, 16px);
+    padding-block: var(--sp-2, 16px);
+  }
+
+  .cl-header__inner {
+    flex-wrap: wrap;
+  }
+}

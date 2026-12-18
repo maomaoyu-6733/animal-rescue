@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>它受伤了吗｜流浪动物救助科普</title>
+  <meta name="description" content="猫狗共用的一套伤情分级：能观察、要送医、还是必须立刻交给专业人员。">
+  <link rel="stylesheet" href="css/base.css?v=20261223">
+  <link rel="stylesheet" href="css/layout.css?v=20261224">
+  <link rel="stylesheet" href="css/components.css?v=20261225">
+</head>
+<body>
+  <!-- 简笔画装饰层：手绘涂鸦零散铺在页面底层，不参与交互 -->
+  <div class="dl">
+    <img src="assets/img/doodles/puppy-13.png" style="top:108px;right:10%;width:190px;opacity:.32" alt="" aria-hidden="true">
+  </div>
+
+  <!-- 无障碍：键盘用户可直接跳过导航 -->
+  <a class="cl-skip" href="#main">跳到主要内容</a>
+
+  <!-- 页头：站点标识 + 主导航，7 个页面内容必须完全一致 -->
+  <header class="cl-header">
+    <div class="cl-header__inner">
+
+      <a class="cl-header__brand" href="home.html">
+        <span class="cl-header__mark" aria-hidden="true"></span>
+        <span class="cl-header__name">流浪动物救助科普</span>
+      </a>
+
+      <!-- 移动端菜单开关，由 js/nav.js?v=20261215k 控制展开收起 -->
+      <button class="cl-nav-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav">
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-nav-toggle__bar" aria-hidden="true"></span>
+        <span class="cl-visually-hidden">展开导航</span>
+      </button>
+
+      <nav class="cl-nav" id="site-nav" aria-label="主导航">
+        <ul class="cl-nav__list">
+          <li><a class="cl-nav__link" href="index.html">互动影游</a></li>
+          <li><a class="cl-nav__link" href="meet.html">遇见它</a></li>
+          <li><a class="cl-nav__link" href="injury.html">它受伤了吗</a></li>
+          <li><a class="cl-nav__link" href="source.html">源头管理</a></li>
+          <li><a class="cl-nav__link" href="myths.html">误区排雷</a></li>
+          <li><a class="cl-nav__link" href="action.html">行动与资源</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 主体：每个内容块用一个 section，带标题 -->
+  <main class="cl-main" id="main">
+
+    <!-- 本页内容：伤情分级（猫狗共用三级：观察 / 协助送医 / 不接触）
+         顺序固定：黄底标题块 → 小标题 → 猫狗照片（热区可点）→ 猫狗切换 → 三级结果 → 左下角跳 source
+         结构、id、class 由乙维护；文案、照片、分级 JS 由甲填 -->
+
+    <!-- ① 标题块：黄底 + 虚线框，页面最上方 -->
+    <section class="cl-section" aria-labelledby="page-title">
+      <h1 class="cl-page__title cl-page__title--tag" id="page-title">它受伤了吗</h1>
+    </section>
+
+    <!-- ② 主体：照片、切换、结果都在同一个容器里，靠 data-animal 切换物种 -->
+    <section class="cl-section cl-injury" id="grade" data-animal="cat"
+             aria-labelledby="grade-title">
+
+      <!-- 小标题：左对齐 -->
+      <h2 class="cl-section__title" id="grade-title">哪里不对劲？点一点就知道</h2>
+
+      <!-- 照片与热区：热区用百分比定位，跟着图片缩放，不做固定像素 -->
+      <div class="cl-bodymap">
+        <!-- 猫 / 狗切换：放在照片上方，先选品种 -->
+        <div class="cl-animal-switch" role="group" aria-label="选择动物">
+          <button class="cl-animal-btn is-active" type="button"
+                  data-pick-animal="cat" aria-pressed="true">猫</button>
+          <button class="cl-animal-btn" type="button"
+                  data-pick-animal="dog" aria-pressed="false">狗</button>
+        </div>
+
+        <figure class="cl-bodymap__stage">
+          <!-- 照片：assets/img/injury-cat.jpg / injury-dog.jpg（已裁到主体，去掉了四周空背景）
+               底图不自带圆圈，热区胶囊由下面的按钮生成 -->
+          <img class="cl-bodymap__photo" data-for="cat"
+               src="assets/img/injury-cat.jpg"
+               alt="一只橘猫的侧面全身照，身上标出可点击的检查部位">
+          <img class="cl-bodymap__photo" data-for="dog"
+               src="assets/img/injury-dog.jpg"
+               alt="一只黄狗的侧面全身照，身上标出可点击的检查部位">
+
+          <!-- 猫的热区（8 处）：坐标是相对照片的百分比，写在 components.css 里，
+               换图后按实际位置改那 8 行，不用动这里 -->
+          <div class="cl-bodymap__spots" data-for="cat">
+            <button class="cl-hotspot" type="button" data-region="ear">耳朵</button>
+            <button class="cl-hotspot" type="button" data-region="nose">眼鼻</button>
+            <button class="cl-hotspot cl-hotspot--alert" type="button" data-region="mouth">口腔</button>
+            <button class="cl-hotspot" type="button" data-region="coat">皮毛</button>
+            <button class="cl-hotspot" type="button" data-region="belly">腹部</button>
+            <button class="cl-hotspot" type="button" data-region="limb">四肢</button>
+            <button class="cl-hotspot cl-hotspot--alert" type="button" data-region="gait">表现</button>
+            <button class="cl-hotspot" type="button" data-region="tail">尾巴</button>
+          </div>
+
+          <!-- 狗的热区：同一套 data-region，位置单独一套 -->
+          <div class="cl-bodymap__spots" data-for="dog">
+            <button class="cl-hotspot" type="button" data-region="ear">耳朵</button>
+            <button class="cl-hotspot" type="button" data-region="nose">眼鼻</button>
+            <button class="cl-hotspot cl-hotspot--alert" type="button" data-region="mouth">口腔</button>
+            <button class="cl-hotspot" type="button" data-region="coat">皮毛</button>
+            <button class="cl-hotspot" type="button" data-region="belly">腹部</button>
+            <button class="cl-hotspot" type="button" data-region="limb">四肢</button>
+            <button class="cl-hotspot cl-hotspot--alert" type="button" data-region="gait">表现</button>
+            <button class="cl-hotspot" type="button" data-region="tail">尾巴</button>
+          </div>
+        </figure>
+      </div>
+
+      <!-- 三级结果：默认隐藏，点任意热区后由甲的 JS 去掉 hidden；
+           哪一级命中由 JS 给对应 .cl-grade 加 is-current（黄底强调） -->
+      <div class="cl-grade-list" id="grade-result" aria-live="polite" hidden>
+
+        <article class="cl-grade cl-grade--observe" data-level="observe">
+          <p class="cl-grade__badge">观察</p>
+          <div class="cl-grade__body">
+            <p data-for="cat"><strong>情况：</strong>能正常饮食和行动，毛发略脏，精神尚可。见到人会下意识躲避，不会扑上来。</p>
+            <p data-for="dog"><strong>情况：</strong>能正常饮食和行动，叫它有反应，见到人会摇尾巴或者躲开，不会主动攻击。</p>
+            <p><strong>做法：</strong>先别急着上手接触，持续观察 1–2 天，记录进食和活动情况。不用立马送医。</p>
+            <p class="cl-grade__next">若两天过去无好转或情绪更蔫了，按「协助送医」处理。</p>
+          </div>
+        </article>
+
+        <article class="cl-grade cl-grade--vet" data-level="vet">
+          <p class="cl-grade__badge">协助送医</p>
+          <div class="cl-grade__body">
+            <p data-for="cat"><strong>情况：</strong>身上有伤口；走路一瘸一拐；眼鼻处有分泌物；消瘦脱水</p>
+            <p data-for="dog"><strong>情况：</strong>身上有伤口；行动时一瘸一拐；碰它时有明显疼痛反应；不能负重</p>
+            <p><strong>做法：</strong>不徒手抓，用航空箱或诱捕笼；先联系医院说清楚情况再行动；联系专业救助人或机构协助</p>
+            <p class="cl-grade__next">送医后严格遵守医嘱喂养；了解救助流浪动物的长效方案</p>
+          </div>
+        </article>
+
+        <article class="cl-grade cl-grade--now" data-level="now">
+          <p class="cl-grade__badge">不接触</p>
+          <div class="cl-grade__body">
+            <p data-for="cat"><strong>情况：</strong>抽搐、口水直流、大出血、呼吸困难、见人就扑</p>
+            <p data-for="dog"><strong>情况：</strong>抽搐、流口水、大出血、应激伤人<br />只要怀疑是狂犬病，一律按最危险的情况处理！！！</p>
+            <p><strong>做法：</strong>别靠近、别围堵，保持距离；马上联系专业救助机构；疑似狂犬行为需立刻上报给当地管理部门</p>
+            <p class="cl-grade__next">上报时说清楚这只动物在哪发现的、长什么样（花色、体型、有没有项圈或剪耳）、现在什么状态。</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ③ 被咬抓受伤了该怎么办：初始整块隐藏，点猫狗伤口后才露标题，点标题再展开。
+         它回答「我自己被抓了怎么办」，跟上面「它要不要就医」是两件事，
+         所以不进 #grade-result，但同样由点伤口触发显示 -->
+    <section class="cl-section cl-bite is-hidden is-collapsed" id="bite" aria-labelledby="bite-title">
+
+      <h2 class="cl-section__title" id="bite-title" role="button" tabindex="0" aria-expanded="false" aria-controls="bite-body">被咬抓受伤了该怎么办</h2>
+
+      <div id="bite-body">
+
+      <!-- 先讲不要做什么：这一步唯一可能加重伤害的就是患者自己的处理动作 -->
+      <div class="cl-note is-warn">
+        <p class="cl-note__title">不要挤压伤口，更不要用嘴吸伤口！</p>
+        <p class="cl-note__text">挤压伤口会把病毒细菌往血液内部赶，用嘴吸还可能让自己口腔感染。</p>
+      </div>
+
+      <!-- 三步：编号由 CSS 计数器生成，甲增删条目会自动重排，不要手写「1.」「2.」 -->
+      <ol class="cl-steps">
+        <li class="cl-steps__item">
+          <p class="cl-steps__title">立即冲洗伤口</p>
+          <p class="cl-steps__text">立即用肥皂水和流动清水交替冲洗伤口，时间持续15分钟以上。</p>
+        </li>
+        <li class="cl-steps__item">
+          <p class="cl-steps__title">尽快就医</p>
+          <p class="cl-steps__text">尽快去最近的医院就医，路上不要自己包扎、不要按压伤口。<br />到医院后跟医生说清楚那只动物的情况（家养的/流浪的）以及怎么受伤的（咬伤/抓伤）。</p>
+        </li>
+        <li class="cl-steps__item">
+          <p class="cl-steps__title">遵从医嘱</p>
+          <p class="cl-steps__text">狂犬疫苗/破伤风要不要打、怎么打，全都遵从医嘱，不要自己拿主意，更别因为伤口小就觉得无关紧要，不去就医。</p>
+        </li>
+      </ol>
+
+      <!-- 这一节的每条做法都要挂来源，狂犬病相关内容不能凭印象写 -->
+      <p class="cl-source">来源：国家疾控局、国家卫健委《狂犬病暴露预防处置工作规范（2023 年版）》第七条；另见中国疾控中心狂犬病科普专页。</p>
+
+      <!-- 左下角出口：跳 source 页 -->
+      <p class="cl-section__foot">
+        <a class="cl-btn" href="source.html">了解长效方案 →</a>
+      </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：免责与信息时效，右下角小字，7 个页面内容必须完全一致 -->
+  <footer class="cl-footer">
+    <div class="cl-footer__inner">
+      <p class="cl-footer__line">本站内容用于科普与行动指引，不构成医疗诊断或法律意见。</p>
+      <p class="cl-footer__line">信息截至 2026 年 12月，机构联系方式请电话核实。</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js?v=20261215k"></script>
+  <script src="js/modules/injury.js?v=20261215k"></script>
+  <!-- 返回答题箭头：有答题进度（cl.myths.resume）时才显示，由下面的脚本控制 -->
+  <a class="cl-return-arrow" href="myths.html?resume=1" aria-label="返回答题" hidden>
+    <svg viewBox="0 0 152 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon class="shape" points="2,8 112,8 112,2 150,22 112,42 112,36 2,36"/>
+      <text class="word" x="14" y="28">返回答题</text>
+    </svg>
+  </a>
+  <script>
+  (function () {
+    var ret = document.querySelector('.cl-return-arrow');
+    if (!ret) return;
+    if (/[?&]from=quiz/.test(location.search)) ret.hidden = false;
+  })();
+  </script>
+</body>
+</html>
